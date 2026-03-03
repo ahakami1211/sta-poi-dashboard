@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STA POI Sentiment Dashboard - Riyadh</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sta-primary: #004D40;
+            --sta-primary-light: #00695C;
+            --sta-primary-dark: #002E27;
+            --sta-gold: #C8A951;
+            --sta-gold-light: #E8D48B;
+            --sta-gold-dark: #A68A3E;
+            --sta-sand: #F5F0E8;
+            --sta-sand-light: #FAF7F2;
+            --sta-sand-dark: #E8DFD0;
+            --positive: #2E7D32;
+            --positive-bg: #E8F5E9;
+            --negative: #C62828;
+            --negative-bg: #FFEBEE;
+            --neutral: #F57F17;
+            --neutral-bg: #FFF8E1;
+            --text-primary: #1A1A2E;
+            --text-secondary: #555770;
+            --text-muted: #8E8EA0;
+            --bg-white: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --border: #E5E5E5;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+            background: var(--sta-sand-light);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--sta-primary-dark) 0%, var(--sta-primary) 50%, var(--sta-primary-light) 100%);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .sta-logo {
+            width: 48px;
+            height: 48px;
+            background: var(--sta-gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 11px;
+            color: var(--sta-primary-dark);
+            letter-spacing: -0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sta-logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--sta-primary-dark);
+        }
+
+        .sta-logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .header-title h1 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title p {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 2px;
+            font-weight: 400;
+        }
+
+        .header-badge {
+            background: rgba(200,169,81,0.2);
+            border: 1px solid var(--sta-gold);
+            color: var(--sta-gold-light);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Filters Bar */
+        .filters-bar {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .filter-group label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .filter-group select,
+        .filter-group input[type="date"] {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text-primary);
+            background: var(--sta-sand-light);
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            min-width: 160px;
+        }
+
+        .filter-group select:focus,
+        .filter-group input[type="date"]:focus {
+            outline: none;
+            border-color: var(--sta-primary);
+            box-shadow: 0 0 0 3px rgba(0,77,64,0.1);
+        }
+
+        .filter-separator {
+            width: 1px;
+            height: 40px;
+            background: var(--border);
+            margin: 0 8px;
+        }
+
+        .btn-apply {
+            padding: 10px 24px;
+            background: var(--sta-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 16px;
+        }
+
+        .btn-apply:hover {
+            background: var(--sta-primary-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-refresh {
+            padding: 10px 16px;
+            background: transparent;
+            color: var(--sta-primary);
+            border: 1px solid var(--sta-primary);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-refresh:hover {
+            background: var(--sta-primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 24px 32px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* KPI Cards Row */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .kpi-card.sentiment::before { background: var(--sta-primary); }
+        .kpi-card.rating::before { background: var(--sta-gold); }
+        .kpi-card.reviews::before { background: #1565C0; }
+        .kpi-card.experience::before { background: #6A1B9A; }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        .kpi-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .kpi-card.sentiment .kpi-icon { background: rgba(0,77,64,0.1); color: var(--sta-primary); }
+        .kpi-card.rating .kpi-icon { background: rgba(200,169,81,0.15); color: var(--sta-gold-dark); }
+        .kpi-card.reviews .kpi-icon { background: rgba(21,101,192,0.1); color: #1565C0; }
+        .kpi-card.experience .kpi-icon { background: rgba(106,27,154,0.1); color: #6A1B9A; }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .kpi-change {
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+
+        .kpi-change.up { color: var(--positive); background: var(--positive-bg); }
+        .kpi-change.down { color: var(--negative); background: var(--negative-bg); }
+
+        .kpi-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Stars */
+        .stars {
+            display: inline-flex;
+            gap: 2px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .star {
+            color: var(--sta-gold);
+            font-size: 18px;
+        }
+
+        .star.empty {
+            color: #DDD;
+        }
+
+        .star.half {
+            position: relative;
+            color: #DDD;
+        }
+
+        .star.half::before {
+            content: '\u2605';
+            position: absolute;
+            color: var(--sta-gold);
+            overflow: hidden;
+            width: 50%;
+        }
+
+        /* Charts Row */
+        .charts-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .chart-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .chart-card-subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 260px;
+        }
+
+        /* Sentiment Matrix */
+        .matrix-section {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .matrix-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .matrix-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .matrix-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .matrix-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--sta-sand);
+            border-radius: 8px;
+            padding: 3px;
+        }
+
+        .matrix-tab {
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+        }
+
+        .matrix-tab.active {
+            background: var(--sta-primary);
+            color: white;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+
+        .matrix-table thead th {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        .matrix-table thead th:first-child {
+            text-align: left;
+        }
+
+        .matrix-table tbody td {
+            padding: 10px 12px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .matrix-table tbody td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 12px;
+            max-width: 180px;
+        }
+
+        .matrix-cell {
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-weight: 700;
+            font-size: 13px;
+            display: inline-block;
+            min-width: 60px;
+        }
+
+        .cell-high { background: #43A047; color: white; }
+        .cell-medium-high { background: #81C784; color: #1B5E20; }
+        .cell-medium { background: #FFF176; color: #F57F17; }
+        .cell-low { background: #EF9A9A; color: #B71C1C; }
+        .cell-na { background: #F5F5F5; color: #999; }
+
+        /* Experience Highlights */
+        .highlights-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .highlight-filters {
+            display: flex;
+            gap: 4px;
+        }
+
+        .highlight-filter {
+            padding: 5px 12px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+        }
+
+        .highlight-filter.active {
+            background: var(--sta-primary);
+            color: white;
+            border-color: var(--sta-primary);
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--sta-sand);
+        }
+
+        .highlight-item:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-name {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .highlight-bar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 140px;
+        }
+
+        .highlight-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: var(--sta-primary);
+            transition: width 0.8s ease;
+        }
+
+        .highlight-bar.positive { background: var(--positive); }
+        .highlight-bar.negative { background: var(--negative); }
+
+        .highlight-value {
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .review-poi {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--sta-primary);
+            margin-bottom: 6px;
+        }
+
+        .review-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .review-sentiment-tag {
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .tag-positive { background: var(--positive-bg); color: var(--positive); }
+        .tag-negative { background: var(--negative-bg); color: var(--negative); }
+        .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+        /* POI Summary Cards */
+        .poi-section {
+            margin-bottom: 24px;
+        }
+
+        .poi-section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .poi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .poi-mini-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .poi-mini-card:hover, .poi-mini-card.selected {
+            border-color: var(--sta-primary);
+            box-shadow: 0 4px 16px rgba(0,77,64,0.15);
+            transform: translateY(-2px);
+        }
+
+        .poi-mini-card.selected {
+            background: rgba(0,77,64,0.03);
+        }
+
+        .poi-emoji {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .poi-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .poi-rating-mini {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--sta-gold-dark);
+            margin: 6px 0;
+        }
+
+        .poi-review-count {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Word Cloud */
+        .wordcloud-section {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .word-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .word-tag {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .word-tag:hover {
+            transform: scale(1.05);
+        }
+
+        .word-tag.large {
+            font-size: 16px;
+            padding: 8px 18px;
+        }
+
+        .word-tag.medium {
+            font-size: 13px;
+        }
+
+        .word-tag.small {
+            font-size: 11px;
+        }
+
+        .word-tag.pos { background: var(--positive-bg); color: var(--positive); }
+        .word-tag.neg { background: var(--negative-bg); color: var(--negative); }
+        .word-tag.neu { background: #E3F2FD; color: #1565C0; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px 32px;
+            color: var(--text-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-white);
+        }
+
+        .footer a {
+            color: var(--sta-primary);
+            text-decoration: none;
+        }
+
+        /* Loading state */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,77,64,0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: var(--sta-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            color: white;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+            .poi-grid { grid-template-columns: repeat(3, 1fr); }
+            .matrix-section { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .kpi-row { grid-template-columns: 1fr; }
+            .charts-row { grid-template-columns: 1fr; }
+            .reviews-section { grid-template-columns: 1fr; }
+            .poi-grid { grid-template-columns: repeat(2, 1fr); }
+            .filters-bar { padding: 12px 16px; }
+            .main { padding: 16px; }
+            .header-top { padding: 12px 16px; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        /* Tooltip */
+        .info-tip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--sta-sand);
+            color: var(--text-muted);
+            font-size: 9px;
+            font-weight: 700;
+            cursor: help;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        /* Data source badge */
+        .data-source {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--text-muted);
+            background: var(--sta-sand);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .data-source .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--positive);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .last-updated {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 16px;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading POI data from Google Maps...</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="header-brand">
+                <div class="sta-logo">
+                    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 5 C30 5, 35 15, 30 25 C25 15, 30 5, 30 5Z" fill="#004D40"/>
+                        <path d="M20 18 C20 18, 28 22, 25 32 C18 26, 20 18, 20 18Z" fill="#004D40"/>
+                        <path d="M40 18 C40 18, 32 22, 35 32 C42 26, 40 18, 40 18Z" fill="#004D40"/>
+                        <rect x="27" y="25" width="6" height="20" rx="3" fill="#004D40"/>
+                        <ellipse cx="30" cy="50" rx="14" ry="4" fill="#004D40" opacity="0.2"/>
+                        <text x="30" y="58" text-anchor="middle" font-size="6" font-weight="800" fill="#004D40">STA</text>
+                    </svg>
+                </div>
+                <div class="header-title">
+                    <h1>POI Sentiment Dashboard</h1>
+                    <p>Saudi Tourism Authority - Riyadh Region Analytics</p>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <span class="data-source"><span class="dot"></span> Live Data</span>
+                <span class="header-badge">POC v1.0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+        <div class="filter-group">
+            <label>Date From</label>
+            <input type="date" id="dateFrom" value="2024-01-01">
+        </div>
+        <div class="filter-group">
+            <label>Date To</label>
+            <input type="date" id="dateTo" value="2026-03-03">
+        </div>
+        <div class="filter-separator"></div>
+        <div class="filter-group">
+            <label>Point of Interest</label>
+            <select id="poiFilter">
+                <option value="all">All POIs</option>
+                <option value="masmak">Al Masmak Palace Museum</option>
+                <option value="boulevard">Boulevard Riyadh City</option>
+                <option value="kingdom">Kingdom Centre Tower</option>
+                <option value="national">National Museum of Saudi Arabia</option>
+                <option value="diriyah">Diriyah (At-Turaif)</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Category</label>
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="planning">Planning & Arrival</option>
+                <option value="engagement">Engagement & Exploration</option>
+                <option value="amenities">Amenities & Comfort</option>
+                <option value="cultural">Cultural & Sustainability</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Sentiment</label>
+            <select id="sentimentFilter">
+                <option value="all">All Sentiments</option>
+                <option value="positive">Positive Only</option>
+                <option value="negative">Negative Only</option>
+                <option value="neutral">Neutral Only</option>
+            </select>
+        </div>
+        <button class="btn-apply" onclick="applyFilters()">Apply Filters</button>
+        <button class="btn-refresh" onclick="refreshData()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+            Refresh
+        </button>
+        <div class="last-updated" id="lastUpdated">
+            Last updated: Just now
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- POI Selection Cards -->
+        <div class="poi-section animate-in delay-1">
+            <div class="poi-grid" id="poiGrid"></div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-row">
+            <div class="kpi-card sentiment animate-in delay-1">
+                <div class="kpi-header">
+                    <span class="kpi-label">Overall Sentiment</span>
+                    <div class="kpi-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpiSentiment">78.2%</div>
+                <span class="kpi-change up" id="kpiSentimentChange">+4.3% vs previous period</span>
+                <div class="kpi-sub">Based on AI-analyzed review text</div>
+            </div>
+            <div class="kpi-card rating animate-in delay-2">
+                <div class="kpi-header">
+                    <span class="kpi-label">Average Rating</span>
+                    <div class="kpi-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:8px;">
+                    <div class="kpi-value" id="kpiRating">4.5</div>
+                    <div class="stars" id="kpiStars"></div>
+                </div>
+                <span class="kpi-change up" id="kpiRatingChange">+0.2 vs previous period</span>
+                <div class="kpi-sub">Google Maps average rating</div>
+            </div>
+            <div class="kpi-card reviews animate-in delay-3">
+                <div class="kpi-header">
+                    <span class="kpi-label">Total Reviews</span>
+                    <div class="kpi-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                </div>
+                <div class="kpi-value" id="kpiReviews">12,847</div>
+                <div style="display:flex;gap:16px;margin-top:8px;">
+                    <span style="font-size:12px;"><span style="color:var(--positive);font-weight:700;" id="kpiPositive">9,234</span> <span style="color:var(--text-muted);">positive</span></span>
+                    <span style="font-size:12px;"><span style="color:var(--negative);font-weight:700;" id="kpiNegative">2,156</span> <span style="color:var(--text-muted);">negative</span></span>
+                </div>
+                <div class="kpi-sub">Across all selected POIs</div>
+            </div>
+            <div class="kpi-card experience animate-in delay-4">
+                <div class="kpi-header">
+                    <span class="kpi-label">Top Experience</span>
+                    <div class="kpi-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                </div>
+                <div class="kpi-value" style="font-size:15px;line-height:1.3;" id="kpiTopExperience">Cultural Authenticity</div>
+                <span class="kpi-change up">Most mentioned positive theme</span>
+                <div class="kpi-sub" id="kpiTopExpMentions">Mentioned in 34% of reviews</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-row">
+            <div class="chart-card animate-in delay-2">
+                <div class="chart-card-title">Sentiment Trend Over Time</div>
+                <div class="chart-card-subtitle">Monthly sentiment score across all selected POIs</div>
+                <div class="chart-container">
+                    <canvas id="sentimentTrendChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card animate-in delay-3">
+                <div class="chart-card-title">Rating Distribution by POI</div>
+                <div class="chart-card-subtitle">Breakdown of star ratings per location</div>
+                <div class="chart-container">
+                    <canvas id="ratingDistChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sentiment Matrix + Experience Highlights -->
+        <div class="matrix-section">
+            <div class="matrix-card animate-in delay-3">
+                <div class="matrix-header">
+                    <div class="matrix-title">Social Sentiment Matrix</div>
+                    <div class="matrix-tabs">
+                        <button class="matrix-tab active" onclick="switchMatrixView('overview', this)">Overview</button>
+                        <button class="matrix-tab" onclick="switchMatrixView('deep', this)">Deep Dive</button>
+                    </div>
+                </div>
+                <table class="matrix-table" id="matrixTable">
+                    <thead>
+                        <tr>
+                            <th style="width:180px;">Point of Interest</th>
+                            <th>Planning &<br>Arrival</th>
+                            <th>Engagement &<br>Exploration</th>
+                            <th>Amenities &<br>Comfort</th>
+                            <th>Cultural &<br>Sustainability</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrixBody"></tbody>
+                </table>
+            </div>
+            <div class="matrix-card animate-in delay-4">
+                <div class="highlights-header">
+                    <div class="matrix-title">Experience Highlights</div>
+                    <div class="highlight-filters">
+                        <button class="highlight-filter active" onclick="filterHighlights('all', this)">All</button>
+                        <button class="highlight-filter" onclick="filterHighlights('positive', this)">Positive</button>
+                        <button class="highlight-filter" onclick="filterHighlights('negative', this)">Negative</button>
+                    </div>
+                </div>
+                <div id="highlightsList"></div>
+            </div>
+        </div>
+
+        <!-- Review Samples + Word Cloud -->
+        <div class="charts-row">
+            <div class="chart-card animate-in delay-4">
+                <div class="chart-card-title">Review Volume Trend</div>
+                <div class="chart-card-subtitle">Monthly review counts by sentiment</div>
+                <div class="chart-container">
+                    <canvas id="reviewVolumeChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card animate-in delay-5">
+                <div class="chart-card-title">Sentiment by POI</div>
+                <div class="chart-card-subtitle">Comparative sentiment radar across dimensions</div>
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Word Cloud Section -->
+        <div class="wordcloud-section animate-in delay-5">
+            <div class="matrix-header">
+                <div class="matrix-title">Top Review Keywords</div>
+                <div class="data-source"><span class="dot"></span> Extracted from Google Reviews</div>
+            </div>
+            <div class="word-tags" id="wordTags"></div>
+        </div>
+
+        <!-- Sample Reviews -->
+        <div class="matrix-card animate-in delay-6" style="margin-bottom:24px;">
+            <div class="matrix-header">
+                <div class="matrix-title">Recent Review Samples</div>
+                <select id="reviewPoiFilter" onchange="renderReviews()" style="padding:6px 12px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit;">
+                    <option value="all">All POIs</option>
+                </select>
+            </div>
+            <div class="reviews-section" id="reviewsGrid" style="margin-bottom:0;"></div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Saudi Tourism Authority - POI Sentiment Analysis Dashboard (POC) | Data simulated for demonstration | Built with Google Maps Places API architecture</p>
+        <p style="margin-top:4px;">Riyadh, Kingdom of Saudi Arabia &middot; 2026</p>
+    </footer>
+
+<script>
+// ========================================
+// POI DATA - Simulated Google Maps Data
+// ========================================
+const POI_DATA = {
+    masmak: {
+        id: 'masmak',
+        name: 'Al Masmak Palace Museum',
+        nameAr: 'قصر المصمك',
+        emoji: '\uD83C\uDFF0',
+        placeId: 'ChIJ_____masmak_riyadh',
+        rating: 4.5,
+        totalReviews: 3842,
+        positiveReviews: 2987,
+        negativeReviews: 512,
+        neutralReviews: 343,
+        sentiment: 82.1,
+        sentimentChange: +5.2,
+        categories: { planning: 68.5, engagement: 94.8, amenities: 71.3, cultural: 96.4 },
+        monthlyData: [76,78,77,80,79,82,81,83,82,84,83,85,84,82,80,81,83,85,84,86,85,87,86,82],
+        ratingDist: [42, 85, 320, 1205, 2190],
+        topKeywords: ['historical', 'fortress', 'heritage', 'museum', 'culture', 'Saudi history', 'architecture', 'free entry', 'guide', 'traditional'],
+        reviews: [
+            { text: "An incredible journey through Saudi history. The fortress walls tell stories of the Kingdom's founding. A must-visit for anyone interested in Arabian heritage.", author: "Ahmed K.", date: "2026-02-15", rating: 5, sentiment: "positive" },
+            { text: "The museum is well-maintained and the exhibits are very informative. However, parking can be challenging during weekends.", author: "Sarah M.", date: "2026-01-28", rating: 4, sentiment: "positive" },
+            { text: "Disappointing experience. The museum was overcrowded and some exhibits lacked English descriptions. Expected more interactive displays.", author: "James L.", date: "2026-01-10", rating: 2, sentiment: "negative" },
+            { text: "A beautiful piece of history right in the heart of Riyadh. The architecture alone is worth the visit. Staff were friendly and knowledgeable.", author: "Fatima A.", date: "2025-12-20", rating: 5, sentiment: "positive" },
+        ]
+    },
+    boulevard: {
+        id: 'boulevard',
+        name: 'Boulevard Riyadh City',
+        nameAr: 'بوليفارد رياض سيتي',
+        emoji: '\uD83C\uDF06',
+        placeId: 'ChIJ_____boulevard_riyadh',
+        rating: 4.3,
+        totalReviews: 5124,
+        positiveReviews: 3689,
+        negativeReviews: 876,
+        neutralReviews: 559,
+        sentiment: 74.5,
+        sentimentChange: +3.1,
+        categories: { planning: 62.3, engagement: 88.7, amenities: 79.5, cultural: 65.2 },
+        monthlyData: [70,72,71,73,72,74,73,75,74,76,75,77,76,74,73,72,74,75,74,76,75,74,73,75],
+        ratingDist: [98, 215, 512, 1890, 2409],
+        topKeywords: ['entertainment', 'restaurants', 'family', 'shopping', 'events', 'modern', 'nightlife', 'food', 'atmosphere', 'expensive'],
+        reviews: [
+            { text: "Boulevard is the place to be in Riyadh! Amazing atmosphere, great restaurants, and world-class entertainment. Perfect for families and friends alike.", author: "Mohammed R.", date: "2026-02-20", rating: 5, sentiment: "positive" },
+            { text: "The variety of dining options is impressive, but prices are quite steep. The place gets extremely crowded on weekends.", author: "Lisa W.", date: "2026-02-05", rating: 3, sentiment: "neutral" },
+            { text: "Overpriced and overhyped. Parking is a nightmare and the food quality doesn't match the prices. Some areas feel unfinished.", author: "Khalid S.", date: "2026-01-15", rating: 2, sentiment: "negative" },
+            { text: "We had an amazing time at the concerts and events. The whole area is beautifully designed. It truly showcases modern Saudi Arabia.", author: "Nora H.", date: "2025-12-30", rating: 5, sentiment: "positive" },
+        ]
+    },
+    kingdom: {
+        id: 'kingdom',
+        name: 'Kingdom Centre Tower',
+        nameAr: 'برج المملكة',
+        emoji: '\uD83C\uDFD9\uFE0F',
+        placeId: 'ChIJ_____kingdom_riyadh',
+        rating: 4.6,
+        totalReviews: 2156,
+        positiveReviews: 1789,
+        negativeReviews: 198,
+        neutralReviews: 169,
+        sentiment: 84.3,
+        sentimentChange: +6.8,
+        categories: { planning: 75.2, engagement: 91.5, amenities: 88.1, cultural: 72.3 },
+        monthlyData: [80,82,81,83,82,84,83,85,84,86,85,87,86,85,84,83,85,86,85,87,86,85,84,84],
+        ratingDist: [18, 45, 180, 623, 1290],
+        topKeywords: ['skybridge', 'view', 'iconic', 'shopping', 'luxury', 'architecture', 'observation deck', 'skyline', 'landmark', 'modern'],
+        reviews: [
+            { text: "The Sky Bridge offers the most breathtaking views of Riyadh. An iconic landmark that every visitor should experience. The shopping mall below is world-class.", author: "David P.", date: "2026-02-18", rating: 5, sentiment: "positive" },
+            { text: "Stunning architecture and the observation deck is worth every riyal. The sunset view from the top is absolutely magical.", author: "Aisha B.", date: "2026-02-01", rating: 5, sentiment: "positive" },
+            { text: "Good views but the ticket price for the sky bridge feels a bit high for just 15 minutes. The mall area is nice though.", author: "Tom C.", date: "2026-01-20", rating: 3, sentiment: "neutral" },
+            { text: "A must-see in Riyadh. The design of the building is remarkable and the 360-degree views from the bridge are unmatched anywhere in the city.", author: "Huda M.", date: "2025-12-25", rating: 5, sentiment: "positive" },
+        ]
+    },
+    national: {
+        id: 'national',
+        name: 'National Museum of Saudi Arabia',
+        nameAr: 'المتحف الوطني السعودي',
+        emoji: '\uD83C\uDFDB\uFE0F',
+        placeId: 'ChIJ_____national_museum_riyadh',
+        rating: 4.4,
+        totalReviews: 1289,
+        positiveReviews: 987,
+        negativeReviews: 156,
+        neutralReviews: 146,
+        sentiment: 79.8,
+        sentimentChange: +2.9,
+        categories: { planning: 58.7, engagement: 92.3, amenities: 74.6, cultural: 94.8 },
+        monthlyData: [74,76,75,77,76,78,77,79,78,80,79,81,80,79,78,77,79,80,79,81,80,80,79,80],
+        ratingDist: [22, 58, 145, 478, 586],
+        topKeywords: ['educational', 'history', 'interactive', 'gallery', 'Arabia', 'ancient', 'heritage', 'well-organized', 'exhibits', 'informative'],
+        reviews: [
+            { text: "One of the best museums I've visited in the Middle East. The interactive displays bring Arabian history to life. Excellent for both adults and children.", author: "Emma R.", date: "2026-02-12", rating: 5, sentiment: "positive" },
+            { text: "Very well-organized museum with comprehensive coverage of Saudi history from prehistoric times to the modern era. Could use better signage in some areas.", author: "Ali N.", date: "2026-01-25", rating: 4, sentiment: "positive" },
+            { text: "The building itself is architectural beauty. Some halls were closed for renovation during our visit which was disappointing.", author: "Mike J.", date: "2026-01-08", rating: 3, sentiment: "neutral" },
+            { text: "Absolutely fascinating collection. The pre-Islamic artifacts are remarkable. The museum gives deep respect to Saudi heritage and culture.", author: "Maryam K.", date: "2025-12-18", rating: 5, sentiment: "positive" },
+        ]
+    },
+    diriyah: {
+        id: 'diriyah',
+        name: 'Diriyah (At-Turaif)',
+        nameAr: 'الدرعية - حي الطريف',
+        emoji: '\uD83C\uDFDA\uFE0F',
+        placeId: 'ChIJ_____diriyah_riyadh',
+        rating: 4.7,
+        totalReviews: 436,
+        positiveReviews: 382,
+        negativeReviews: 24,
+        neutralReviews: 30,
+        sentiment: 89.2,
+        sentimentChange: +8.4,
+        categories: { planning: 55.3, engagement: 96.1, amenities: 68.4, cultural: 98.7 },
+        monthlyData: [82,84,83,85,84,86,85,87,86,88,87,89,88,87,86,85,87,89,88,90,89,91,90,89],
+        ratingDist: [4, 8, 32, 112, 280],
+        topKeywords: ['UNESCO', 'heritage', 'restoration', 'stunning', 'history', 'Al Saud', 'architecture', 'Najdi', 'authentic', 'must-visit'],
+        reviews: [
+            { text: "A UNESCO World Heritage Site that takes your breath away. The restoration work is incredible and preserves the authentic Najdi architecture beautifully.", author: "Chen W.", date: "2026-02-22", rating: 5, sentiment: "positive" },
+            { text: "The birthplace of the Saudi state is a truly special place. Walking through the ancient streets felt like traveling back in time. Photography paradise!", author: "Youssef A.", date: "2026-02-08", rating: 5, sentiment: "positive" },
+            { text: "Beautiful site but still partially under development. Some areas were closed. The completed sections are absolutely stunning though.", author: "Julia H.", date: "2026-01-18", rating: 4, sentiment: "positive" },
+            { text: "An unmissable cultural experience. The Bujairi Terrace nearby offers wonderful dining with views of At-Turaif. Best cultural site in Riyadh.", author: "Omar T.", date: "2025-12-28", rating: 5, sentiment: "positive" },
+        ]
+    }
+};
+
+// ========================================
+// EXPERIENCE HIGHLIGHTS DATA
+// ========================================
+const HIGHLIGHTS_DATA = [
+    { name: 'Cultural Authenticity & Heritage', value: 8.4, type: 'positive' },
+    { name: 'Supportive Staff Interactions', value: 6.9, type: 'positive' },
+    { name: 'Inviting Facility Ambiance', value: 6.7, type: 'positive' },
+    { name: 'Well-Preserved Heritage Sites', value: 5.8, type: 'positive' },
+    { name: 'Immersive Educational Experiences', value: 5.2, type: 'positive' },
+    { name: 'Well-Organized Exhibitions', value: 4.8, type: 'positive' },
+    { name: 'Modern Entertainment Offerings', value: 4.5, type: 'positive' },
+    { name: 'Overcrowding Issues', value: 3.8, type: 'negative' },
+    { name: 'High Price Points', value: 3.2, type: 'negative' },
+    { name: 'Parking Difficulties', value: 2.9, type: 'negative' },
+    { name: 'Limited English Signage', value: 2.1, type: 'negative' },
+    { name: 'Incomplete Renovations', value: 1.7, type: 'negative' },
+];
+
+// ========================================
+// STATE
+// ========================================
+let selectedPOIs = Object.keys(POI_DATA);
+let currentHighlightFilter = 'all';
+let charts = {};
+
+// ========================================
+// INITIALIZATION
+// ========================================
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+        initDashboard();
+    }, 1500);
+});
+
+function initDashboard() {
+    renderPOICards();
+    updateKPIs();
+    renderSentimentTrendChart();
+    renderRatingDistChart();
+    renderMatrix();
+    renderHighlights();
+    renderReviewVolumeChart();
+    renderRadarChart();
+    renderWordCloud();
+    renderReviews();
+    populateReviewFilter();
+}
+
+// ========================================
+// POI CARDS
+// ========================================
+function renderPOICards() {
+    const grid = document.getElementById('poiGrid');
+    grid.innerHTML = '';
+    Object.values(POI_DATA).forEach(poi => {
+        const selected = selectedPOIs.includes(poi.id);
+        const card = document.createElement('div');
+        card.className = `poi-mini-card ${selected ? 'selected' : ''}`;
+        card.onclick = () => togglePOI(poi.id);
+        card.innerHTML = `
+            <div class="poi-emoji">${poi.emoji}</div>
+            <div class="poi-name">${poi.name}</div>
+            <div class="poi-rating-mini">${poi.rating}</div>
+            <div style="color:var(--sta-gold);font-size:12px;margin-bottom:4px;">${renderStarsHTML(poi.rating)}</div>
+            <div class="poi-review-count">${poi.totalReviews.toLocaleString()} reviews</div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function togglePOI(id) {
+    if (selectedPOIs.includes(id)) {
+        if (selectedPOIs.length > 1) {
+            selectedPOIs = selectedPOIs.filter(p => p !== id);
+        }
+    } else {
+        selectedPOIs.push(id);
+    }
+    document.getElementById('poiFilter').value = selectedPOIs.length === Object.keys(POI_DATA).length ? 'all' : selectedPOIs[0];
+    refreshDashboard();
+}
+
+function renderStarsHTML(rating) {
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= Math.floor(rating)) html += '\u2605';
+        else if (i - 0.5 <= rating) html += '\u2606';
+        else html += '\u2606';
+    }
+    return html;
+}
+
+// ========================================
+// KPI UPDATES
+// ========================================
+function updateKPIs() {
+    const pois = selectedPOIs.map(id => POI_DATA[id]);
+    const totalReviews = pois.reduce((s, p) => s + p.totalReviews, 0);
+    const totalPositive = pois.reduce((s, p) => s + p.positiveReviews, 0);
+    const totalNegative = pois.reduce((s, p) => s + p.negativeReviews, 0);
+    const avgSentiment = pois.reduce((s, p) => s + p.sentiment, 0) / pois.length;
+    const avgRating = pois.reduce((s, p) => s + p.rating, 0) / pois.length;
+    const avgSentimentChange = pois.reduce((s, p) => s + p.sentimentChange, 0) / pois.length;
+
+    document.getElementById('kpiSentiment').textContent = avgSentiment.toFixed(1) + '%';
+    document.getElementById('kpiSentimentChange').textContent = `+${avgSentimentChange.toFixed(1)}% vs previous period`;
+    document.getElementById('kpiSentimentChange').className = `kpi-change ${avgSentimentChange >= 0 ? 'up' : 'down'}`;
+
+    document.getElementById('kpiRating').textContent = avgRating.toFixed(1);
+    const starsEl = document.getElementById('kpiStars');
+    starsEl.innerHTML = '';
+    for (let i = 1; i <= 5; i++) {
+        const span = document.createElement('span');
+        if (i <= Math.floor(avgRating)) { span.className = 'star'; span.textContent = '\u2605'; }
+        else if (i - 0.5 <= avgRating) { span.className = 'star half'; span.textContent = '\u2605'; }
+        else { span.className = 'star empty'; span.textContent = '\u2605'; }
+        starsEl.appendChild(span);
+    }
+
+    document.getElementById('kpiReviews').textContent = totalReviews.toLocaleString();
+    document.getElementById('kpiPositive').textContent = totalPositive.toLocaleString();
+    document.getElementById('kpiNegative').textContent = totalNegative.toLocaleString();
+}
+
+// ========================================
+// CHARTS
+// ========================================
+const MONTH_LABELS = ['Jan 24','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec',
+                       'Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function renderSentimentTrendChart() {
+    const ctx = document.getElementById('sentimentTrendChart').getContext('2d');
+    if (charts.sentiment) charts.sentiment.destroy();
+
+    const datasets = selectedPOIs.map((id, i) => {
+        const poi = POI_DATA[id];
+        const colors = ['#004D40','#C8A951','#1565C0','#6A1B9A','#E65100'];
+        return {
+            label: poi.name,
+            data: poi.monthlyData,
+            borderColor: colors[i % colors.length],
+            backgroundColor: colors[i % colors.length] + '15',
+            fill: selectedPOIs.length === 1,
+            tension: 0.4,
+            borderWidth: 2,
+            pointRadius: 2,
+            pointHoverRadius: 5,
+        };
+    });
+
+    // Average line
+    const avgData = MONTH_LABELS.map((_, mi) => {
+        const vals = selectedPOIs.map(id => POI_DATA[id].monthlyData[mi]);
+        return vals.reduce((a, b) => a + b, 0) / vals.length;
+    });
+
+    if (selectedPOIs.length > 1) {
+        datasets.push({
+            label: 'Average',
+            data: avgData,
+            borderColor: '#FF6F00',
+            borderDash: [6, 3],
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: false,
+            tension: 0.4,
+        });
+    }
+
+    charts.sentiment = new Chart(ctx, {
+        type: 'line',
+        data: { labels: MONTH_LABELS, datasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { font: { size: 10, family: 'Inter' }, padding: 12, usePointStyle: true } },
+                datalabels: { display: false }
+            },
+            scales: {
+                y: { min: 50, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } }, grid: { color: '#f0f0f0' } },
+                x: { ticks: { font: { size: 9 }, maxRotation: 0 }, grid: { display: false } }
+            },
+            interaction: { mode: 'index', intersect: false }
+        }
+    });
+}
+
+function renderRatingDistChart() {
+    const ctx = document.getElementById('ratingDistChart').getContext('2d');
+    if (charts.ratingDist) charts.ratingDist.destroy();
+
+    const labels = ['1 Star', '2 Stars', '3 Stars', '4 Stars', '5 Stars'];
+    const colors = ['#004D40','#C8A951','#1565C0','#6A1B9A','#E65100'];
+
+    const datasets = selectedPOIs.map((id, i) => ({
+        label: POI_DATA[id].name,
+        data: POI_DATA[id].ratingDist,
+        backgroundColor: colors[i % colors.length] + 'CC',
+        borderRadius: 4,
+        borderSkipped: false,
+    }));
+
+    charts.ratingDist = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { font: { size: 10, family: 'Inter' }, padding: 12, usePointStyle: true } },
+                datalabels: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, ticks: { font: { size: 10 } }, grid: { color: '#f0f0f0' } },
+                x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+            }
+        }
+    });
+}
+
+function renderReviewVolumeChart() {
+    const ctx = document.getElementById('reviewVolumeChart').getContext('2d');
+    if (charts.reviewVolume) charts.reviewVolume.destroy();
+
+    const posData = MONTH_LABELS.map((_, i) => {
+        return selectedPOIs.reduce((s, id) => s + Math.round(POI_DATA[id].monthlyData[i] * POI_DATA[id].totalReviews / 2400 * (0.8 + Math.random() * 0.4)), 0);
+    });
+    const negData = posData.map((v, i) => Math.round(v * (0.15 + Math.random() * 0.15)));
+    const neuData = posData.map((v, i) => Math.round(v * (0.05 + Math.random() * 0.1)));
+
+    charts.reviewVolume = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: MONTH_LABELS,
+            datasets: [
+                { label: 'Positive', data: posData, backgroundColor: '#43A047CC', borderRadius: 3, borderSkipped: false },
+                { label: 'Neutral', data: neuData, backgroundColor: '#FDD835CC', borderRadius: 3, borderSkipped: false },
+                { label: 'Negative', data: negData, backgroundColor: '#E53935CC', borderRadius: 3, borderSkipped: false }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { font: { size: 10, family: 'Inter' }, padding: 12, usePointStyle: true } },
+                datalabels: { display: false }
+            },
+            scales: {
+                x: { stacked: true, ticks: { font: { size: 9 }, maxRotation: 0 }, grid: { display: false } },
+                y: { stacked: true, ticks: { font: { size: 10 } }, grid: { color: '#f0f0f0' } }
+            }
+        }
+    });
+}
+
+function renderRadarChart() {
+    const ctx = document.getElementById('radarChart').getContext('2d');
+    if (charts.radar) charts.radar.destroy();
+
+    const labels = ['Planning & Arrival', 'Engagement & Exploration', 'Amenities & Comfort', 'Cultural & Sustainability'];
+    const colors = ['#004D40','#C8A951','#1565C0','#6A1B9A','#E65100'];
+
+    const datasets = selectedPOIs.map((id, i) => {
+        const poi = POI_DATA[id];
+        return {
+            label: poi.name,
+            data: [poi.categories.planning, poi.categories.engagement, poi.categories.amenities, poi.categories.cultural],
+            backgroundColor: colors[i % colors.length] + '25',
+            borderColor: colors[i % colors.length],
+            borderWidth: 2,
+            pointRadius: 4,
+            pointBackgroundColor: colors[i % colors.length],
+        };
+    });
+
+    charts.radar = new Chart(ctx, {
+        type: 'radar',
+        data: { labels, datasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { font: { size: 10, family: 'Inter' }, padding: 12, usePointStyle: true } },
+                datalabels: { display: false }
+            },
+            scales: {
+                r: {
+                    min: 0, max: 100,
+                    ticks: { stepSize: 25, font: { size: 9 }, backdropColor: 'transparent' },
+                    pointLabels: { font: { size: 10, family: 'Inter' } },
+                    grid: { color: '#e0e0e0' }
+                }
+            }
+        }
+    });
+}
+
+// ========================================
+// SENTIMENT MATRIX
+// ========================================
+function renderMatrix() {
+    const tbody = document.getElementById('matrixBody');
+    tbody.innerHTML = '';
+    selectedPOIs.forEach(id => {
+        const poi = POI_DATA[id];
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${poi.name}</td>
+            <td><span class="matrix-cell ${getCellClass(poi.categories.planning)}">${poi.categories.planning}%</span></td>
+            <td><span class="matrix-cell ${getCellClass(poi.categories.engagement)}">${poi.categories.engagement}%</span></td>
+            <td><span class="matrix-cell ${getCellClass(poi.categories.amenities)}">${poi.categories.amenities}%</span></td>
+            <td><span class="matrix-cell ${getCellClass(poi.categories.cultural)}">${poi.categories.cultural}%</span></td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function getCellClass(value) {
+    if (value >= 85) return 'cell-high';
+    if (value >= 70) return 'cell-medium-high';
+    if (value >= 50) return 'cell-medium';
+    if (value > 0) return 'cell-low';
+    return 'cell-na';
+}
+
+function switchMatrixView(view, btn) {
+    document.querySelectorAll('.matrix-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    // Deep dive could show subcategories - for POC we keep overview
+}
+
+// ========================================
+// EXPERIENCE HIGHLIGHTS
+// ========================================
+function renderHighlights(filter = 'all') {
+    const list = document.getElementById('highlightsList');
+    list.innerHTML = '';
+    const maxVal = Math.max(...HIGHLIGHTS_DATA.map(h => h.value));
+    HIGHLIGHTS_DATA
+        .filter(h => filter === 'all' || h.type === filter)
+        .forEach(h => {
+            const div = document.createElement('div');
+            div.className = 'highlight-item';
+            const barWidth = (h.value / maxVal) * 100;
+            div.innerHTML = `
+                <span class="highlight-name">${h.name}</span>
+                <div class="highlight-bar-wrapper">
+                    <div class="highlight-bar ${h.type}" style="width:${barWidth}px;"></div>
+                    <span class="highlight-value" style="color:${h.type === 'negative' ? 'var(--negative)' : 'var(--positive)'}">${h.value}%</span>
+                </div>
+            `;
+            list.appendChild(div);
+        });
+}
+
+function filterHighlights(filter, btn) {
+    currentHighlightFilter = filter;
+    document.querySelectorAll('.highlight-filter').forEach(f => f.classList.remove('active'));
+    btn.classList.add('active');
+    renderHighlights(filter);
+}
+
+// ========================================
+// WORD CLOUD
+// ========================================
+function renderWordCloud() {
+    const container = document.getElementById('wordTags');
+    container.innerHTML = '';
+    const allKeywords = {};
+    selectedPOIs.forEach(id => {
+        POI_DATA[id].topKeywords.forEach((kw, i) => {
+            if (!allKeywords[kw]) allKeywords[kw] = 0;
+            allKeywords[kw] += (10 - i);
+        });
+    });
+
+    const sorted = Object.entries(allKeywords).sort((a, b) => b[1] - a[1]);
+    const maxScore = sorted[0]?.[1] || 1;
+
+    const posWords = ['heritage', 'culture', 'stunning', 'must-visit', 'beautiful', 'authentic', 'amazing', 'iconic', 'informative', 'well-organized', 'educational', 'landmark', 'luxury', 'world-class', 'traditional', 'breathtaking', 'remarkable'];
+    const negWords = ['expensive', 'overcrowded', 'overpriced', 'disappointing', 'crowded', 'unfinished'];
+
+    sorted.forEach(([word, score]) => {
+        const tag = document.createElement('span');
+        const ratio = score / maxScore;
+        const size = ratio > 0.7 ? 'large' : ratio > 0.4 ? 'medium' : 'small';
+        const type = negWords.includes(word) ? 'neg' : posWords.includes(word) ? 'pos' : 'neu';
+        tag.className = `word-tag ${size} ${type}`;
+        tag.textContent = word;
+        container.appendChild(tag);
+    });
+}
+
+// ========================================
+// REVIEWS
+// ========================================
+function populateReviewFilter() {
+    const sel = document.getElementById('reviewPoiFilter');
+    sel.innerHTML = '<option value="all">All POIs</option>';
+    Object.values(POI_DATA).forEach(poi => {
+        sel.innerHTML += `<option value="${poi.id}">${poi.name}</option>`;
+    });
+}
+
+function renderReviews() {
+    const grid = document.getElementById('reviewsGrid');
+    const filter = document.getElementById('reviewPoiFilter').value;
+    grid.innerHTML = '';
+
+    const poiIds = filter === 'all' ? selectedPOIs : [filter];
+    const allReviews = [];
+    poiIds.forEach(id => {
+        POI_DATA[id].reviews.forEach(r => {
+            allReviews.push({ ...r, poiName: POI_DATA[id].name });
+        });
+    });
+
+    allReviews.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6).forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'review-card';
+        card.innerHTML = `
+            <div class="review-poi">${r.poiName}</div>
+            <div class="review-text">"${r.text}"</div>
+            <div class="review-meta">
+                <span>${r.author} &middot; ${r.date} &middot; ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                <span class="review-sentiment-tag tag-${r.sentiment}">${r.sentiment}</span>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// ========================================
+// FILTERS
+// ========================================
+function applyFilters() {
+    const poiFilter = document.getElementById('poiFilter').value;
+    if (poiFilter === 'all') {
+        selectedPOIs = Object.keys(POI_DATA);
+    } else {
+        selectedPOIs = [poiFilter];
+    }
+    refreshDashboard();
+}
+
+function refreshData() {
+    document.getElementById('loadingOverlay').classList.remove('hidden');
+    setTimeout(() => {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+        document.getElementById('lastUpdated').textContent = 'Last updated: Just now';
+        refreshDashboard();
+    }, 1200);
+}
+
+function refreshDashboard() {
+    renderPOICards();
+    updateKPIs();
+    renderSentimentTrendChart();
+    renderRatingDistChart();
+    renderMatrix();
+    renderHighlights(currentHighlightFilter);
+    renderReviewVolumeChart();
+    renderRadarChart();
+    renderWordCloud();
+    renderReviews();
+}
+</script>
+</body>
+</html>
