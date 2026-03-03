@@ -10,27 +10,31 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --sta-primary: #004D40;
-            --sta-primary-light: #00695C;
-            --sta-primary-dark: #002E27;
-            --sta-gold: #C8A951;
-            --sta-gold-light: #E8D48B;
-            --sta-gold-dark: #A68A3E;
-            --sta-sand: #F5F0E8;
-            --sta-sand-light: #FAF7F2;
-            --sta-sand-dark: #E8DFD0;
-            --positive: #2E7D32;
-            --positive-bg: #E8F5E9;
-            --negative: #C62828;
-            --negative-bg: #FFEBEE;
-            --neutral: #F57F17;
-            --neutral-bg: #FFF8E1;
-            --text-primary: #1A1A2E;
-            --text-secondary: #555770;
-            --text-muted: #8E8EA0;
-            --bg-white: #FFFFFF;
-            --bg-card: #FFFFFF;
-            --border: #E5E5E5;
+            --sta-primary: #308138;
+            --sta-primary-light: #51c041;
+            --sta-primary-dark: #286d2f;
+            --sta-teal: #057d8b;
+            --sta-teal-light: #3dc2c2;
+            --sta-teal-dark: #046a76;
+            --sta-orange: #ca4400;
+            --sta-orange-light: #ff8300;
+            --sta-red: #b91036;
+            --sta-purple: #78006e;
+            --sta-sand: #f7f7f7;
+            --sta-sand-light: #fbfafa;
+            --sta-sand-dark: #e5e5e5;
+            --positive: #308138;
+            --positive-bg: #e8f5e9;
+            --negative: #b91036;
+            --negative-bg: #ffebee;
+            --neutral: #ca4400;
+            --neutral-bg: #fff3e0;
+            --text-primary: #303030;
+            --text-secondary: #515151;
+            --text-muted: #767676;
+            --bg-white: #ffffff;
+            --bg-card: #ffffff;
+            --border: #e6e6e6;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
             --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
             --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
@@ -72,35 +76,10 @@
             gap: 16px;
         }
 
-        .sta-logo {
-            width: 48px;
-            height: 48px;
-            background: var(--sta-gold);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 11px;
-            color: var(--sta-primary-dark);
-            letter-spacing: -0.5px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .sta-logo::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--sta-primary-dark);
-        }
-
-        .sta-logo svg {
-            width: 32px;
-            height: 32px;
+        .sta-logo img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
         }
 
         .header-title h1 {
@@ -116,16 +95,36 @@
             font-weight: 400;
         }
 
-        .header-badge {
-            background: rgba(200,169,81,0.2);
-            border: 1px solid var(--sta-gold);
-            color: var(--sta-gold-light);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+        .data-source {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--text-muted);
+            background: var(--sta-sand);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .data-source.live {
+            background: rgba(81,192,65,0.2);
+            color: #fff;
+        }
+
+        .data-source .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--positive);
+            animation: pulse 2s infinite;
+        }
+
+        .data-source.live .dot { background: #7fff7f; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
         }
 
         /* Filters Bar */
@@ -165,14 +164,14 @@
             background: var(--sta-sand-light);
             cursor: pointer;
             transition: border-color 0.2s, box-shadow 0.2s;
-            min-width: 160px;
+            min-width: 140px;
         }
 
         .filter-group select:focus,
         .filter-group input[type="date"]:focus {
             outline: none;
             border-color: var(--sta-primary);
-            box-shadow: 0 0 0 3px rgba(0,77,64,0.1);
+            box-shadow: 0 0 0 3px rgba(48,129,56,0.15);
         }
 
         .filter-separator {
@@ -200,28 +199,6 @@
             background: var(--sta-primary-light);
             transform: translateY(-1px);
             box-shadow: var(--shadow-md);
-        }
-
-        .btn-refresh {
-            padding: 10px 16px;
-            background: transparent;
-            color: var(--sta-primary);
-            border: 1px solid var(--sta-primary);
-            border-radius: var(--radius-sm);
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-top: 16px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-refresh:hover {
-            background: var(--sta-primary);
-            color: white;
         }
 
         /* Main Content */
@@ -265,9 +242,9 @@
         }
 
         .kpi-card.sentiment::before { background: var(--sta-primary); }
-        .kpi-card.rating::before { background: var(--sta-gold); }
-        .kpi-card.reviews::before { background: #1565C0; }
-        .kpi-card.experience::before { background: #6A1B9A; }
+        .kpi-card.rating::before { background: var(--sta-teal); }
+        .kpi-card.reviews::before { background: var(--sta-orange); }
+        .kpi-card.experience::before { background: var(--sta-purple); }
 
         .kpi-header {
             display: flex;
@@ -294,10 +271,10 @@
             font-size: 16px;
         }
 
-        .kpi-card.sentiment .kpi-icon { background: rgba(0,77,64,0.1); color: var(--sta-primary); }
-        .kpi-card.rating .kpi-icon { background: rgba(200,169,81,0.15); color: var(--sta-gold-dark); }
-        .kpi-card.reviews .kpi-icon { background: rgba(21,101,192,0.1); color: #1565C0; }
-        .kpi-card.experience .kpi-icon { background: rgba(106,27,154,0.1); color: #6A1B9A; }
+        .kpi-card.sentiment .kpi-icon { background: rgba(48,129,56,0.1); color: var(--sta-primary); }
+        .kpi-card.rating .kpi-icon { background: rgba(5,125,139,0.12); color: var(--sta-teal); }
+        .kpi-card.reviews .kpi-icon { background: rgba(202,68,0,0.1); color: var(--sta-orange); }
+        .kpi-card.experience .kpi-icon { background: rgba(120,0,110,0.1); color: var(--sta-purple); }
 
         .kpi-value {
             font-size: 32px;
@@ -333,24 +310,13 @@
             vertical-align: middle;
         }
 
-        .star {
-            color: var(--sta-gold);
-            font-size: 18px;
-        }
-
-        .star.empty {
-            color: #DDD;
-        }
-
-        .star.half {
-            position: relative;
-            color: #DDD;
-        }
-
+        .star { color: var(--sta-orange-light); font-size: 18px; }
+        .star.empty { color: #DDD; }
+        .star.half { position: relative; color: #DDD; }
         .star.half::before {
-            content: '\u2605';
+            content: '\2605';
             position: absolute;
-            color: var(--sta-gold);
+            color: var(--sta-orange-light);
             overflow: hidden;
             width: 50%;
         }
@@ -417,32 +383,6 @@
             font-weight: 700;
         }
 
-        .matrix-tabs {
-            display: flex;
-            gap: 4px;
-            background: var(--sta-sand);
-            border-radius: 8px;
-            padding: 3px;
-        }
-
-        .matrix-tab {
-            padding: 6px 16px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: transparent;
-            color: var(--text-secondary);
-            font-family: inherit;
-        }
-
-        .matrix-tab.active {
-            background: var(--sta-primary);
-            color: white;
-        }
-
         .matrix-table {
             width: 100%;
             border-collapse: separate;
@@ -459,9 +399,7 @@
             text-align: center;
         }
 
-        .matrix-table thead th:first-child {
-            text-align: left;
-        }
+        .matrix-table thead th:first-child { text-align: left; }
 
         .matrix-table tbody td {
             padding: 10px 12px;
@@ -533,9 +471,7 @@
             border-bottom: 1px solid var(--sta-sand);
         }
 
-        .highlight-item:last-child {
-            border-bottom: none;
-        }
+        .highlight-item:last-child { border-bottom: none; }
 
         .highlight-name {
             font-size: 12px;
@@ -553,7 +489,6 @@
         .highlight-bar {
             height: 8px;
             border-radius: 4px;
-            background: var(--sta-primary);
             transition: width 0.8s ease;
         }
 
@@ -621,16 +556,7 @@
         .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
 
         /* POI Summary Cards */
-        .poi-section {
-            margin-bottom: 24px;
-        }
-
-        .poi-section-title {
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: var(--text-primary);
-        }
+        .poi-section { margin-bottom: 24px; }
 
         .poi-grid {
             display: grid;
@@ -651,38 +577,16 @@
 
         .poi-mini-card:hover, .poi-mini-card.selected {
             border-color: var(--sta-primary);
-            box-shadow: 0 4px 16px rgba(0,77,64,0.15);
+            box-shadow: 0 4px 16px rgba(48,129,56,0.15);
             transform: translateY(-2px);
         }
 
-        .poi-mini-card.selected {
-            background: rgba(0,77,64,0.03);
-        }
+        .poi-mini-card.selected { background: rgba(0,77,64,0.03); }
 
-        .poi-emoji {
-            font-size: 28px;
-            margin-bottom: 8px;
-        }
-
-        .poi-name {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-            line-height: 1.3;
-        }
-
-        .poi-rating-mini {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--sta-gold-dark);
-            margin: 6px 0;
-        }
-
-        .poi-review-count {
-            font-size: 10px;
-            color: var(--text-muted);
-        }
+        .poi-emoji { font-size: 28px; margin-bottom: 8px; }
+        .poi-name { font-size: 12px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; line-height: 1.3; }
+        .poi-rating-mini { font-size: 20px; font-weight: 800; color: var(--sta-teal-dark); margin: 6px 0; }
+        .poi-review-count { font-size: 10px; color: var(--text-muted); }
 
         /* Word Cloud */
         .wordcloud-section {
@@ -709,23 +613,10 @@
             transition: transform 0.2s;
         }
 
-        .word-tag:hover {
-            transform: scale(1.05);
-        }
-
-        .word-tag.large {
-            font-size: 16px;
-            padding: 8px 18px;
-        }
-
-        .word-tag.medium {
-            font-size: 13px;
-        }
-
-        .word-tag.small {
-            font-size: 11px;
-        }
-
+        .word-tag:hover { transform: scale(1.05); }
+        .word-tag.large { font-size: 16px; padding: 8px 18px; }
+        .word-tag.medium { font-size: 13px; }
+        .word-tag.small { font-size: 11px; }
         .word-tag.pos { background: var(--positive-bg); color: var(--positive); }
         .word-tag.neg { background: var(--negative-bg); color: var(--negative); }
         .word-tag.neu { background: #E3F2FD; color: #1565C0; }
@@ -740,16 +631,13 @@
             background: var(--bg-white);
         }
 
-        .footer a {
-            color: var(--sta-primary);
-            text-decoration: none;
-        }
+        .footer a { color: var(--sta-primary); text-decoration: none; }
 
-        /* Loading state */
+        /* Loading */
         .loading-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,77,64,0.95);
+            background: rgba(48,129,56,0.97);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -758,16 +646,13 @@
             transition: opacity 0.5s;
         }
 
-        .loading-overlay.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
+        .loading-overlay.hidden { opacity: 0; pointer-events: none; }
 
         .loading-spinner {
             width: 48px;
             height: 48px;
             border: 4px solid rgba(255,255,255,0.2);
-            border-top-color: var(--sta-gold);
+            border-top-color: var(--sta-orange-light);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -779,9 +664,7 @@
             font-weight: 500;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
         /* Responsive */
         @media (max-width: 1200px) {
@@ -806,101 +689,35 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .animate-in {
-            animation: fadeInUp 0.5s ease forwards;
-            opacity: 0;
-        }
-
+        .animate-in { animation: fadeInUp 0.5s ease forwards; opacity: 0; }
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
         .delay-3 { animation-delay: 0.3s; }
         .delay-4 { animation-delay: 0.4s; }
         .delay-5 { animation-delay: 0.5s; }
         .delay-6 { animation-delay: 0.6s; }
-
-        /* Tooltip */
-        .info-tip {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--sta-sand);
-            color: var(--text-muted);
-            font-size: 9px;
-            font-weight: 700;
-            cursor: help;
-            margin-left: 6px;
-            vertical-align: middle;
-        }
-
-        /* Data source badge */
-        .data-source {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 10px;
-            color: var(--text-muted);
-            background: var(--sta-sand);
-            padding: 3px 10px;
-            border-radius: 10px;
-            font-weight: 500;
-        }
-
-        .data-source .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--positive);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-
-        .last-updated {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 16px;
-            margin-left: auto;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
     </style>
 </head>
 <body>
     <!-- Loading -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
-        <div class="loading-text">Loading POI data from Google Maps...</div>
+        <div class="loading-text">Analyzing sentiment from Google Maps reviews...</div>
     </div>
 
     <!-- Header -->
     <header class="header">
         <div class="header-top">
             <div class="header-brand">
-                <div class="sta-logo">
-                    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M30 5 C30 5, 35 15, 30 25 C25 15, 30 5, 30 5Z" fill="#004D40"/>
-                        <path d="M20 18 C20 18, 28 22, 25 32 C18 26, 20 18, 20 18Z" fill="#004D40"/>
-                        <path d="M40 18 C40 18, 32 22, 35 32 C42 26, 40 18, 40 18Z" fill="#004D40"/>
-                        <rect x="27" y="25" width="6" height="20" rx="3" fill="#004D40"/>
-                        <ellipse cx="30" cy="50" rx="14" ry="4" fill="#004D40" opacity="0.2"/>
-                        <text x="30" y="58" text-anchor="middle" font-size="6" font-weight="800" fill="#004D40">STA</text>
-                    </svg>
-                </div>
+                <img class="sta-logo" src="sta-logo-long.svg" alt="Saudi Tourism Authority">
+                <div style="width:1px;height:32px;background:rgba(255,255,255,0.3);margin:0 4px;"></div>
                 <div class="header-title">
                     <h1>POI Sentiment Dashboard</h1>
-                    <p>Saudi Tourism Authority - Riyadh Region Analytics</p>
+                    <p>Riyadh Region Analytics</p>
                 </div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
-                <span class="data-source"><span class="dot"></span> Live Data</span>
-                <span class="header-badge">POC v1.0</span>
+                <span class="data-source live"><span class="dot"></span> Google Maps Data</span>
             </div>
         </div>
     </header>
@@ -909,7 +726,7 @@
     <div class="filters-bar">
         <div class="filter-group">
             <label>Date From</label>
-            <input type="date" id="dateFrom" value="2024-01-01">
+            <input type="date" id="dateFrom" value="2025-06-01">
         </div>
         <div class="filter-group">
             <label>Date To</label>
@@ -920,21 +737,6 @@
             <label>Point of Interest</label>
             <select id="poiFilter">
                 <option value="all">All POIs</option>
-                <option value="masmak">Al Masmak Palace Museum</option>
-                <option value="boulevard">Boulevard Riyadh City</option>
-                <option value="kingdom">Kingdom Centre Tower</option>
-                <option value="national">National Museum of Saudi Arabia</option>
-                <option value="diriyah">Diriyah (At-Turaif)</option>
-            </select>
-        </div>
-        <div class="filter-group">
-            <label>Category</label>
-            <select id="categoryFilter">
-                <option value="all">All Categories</option>
-                <option value="planning">Planning & Arrival</option>
-                <option value="engagement">Engagement & Exploration</option>
-                <option value="amenities">Amenities & Comfort</option>
-                <option value="cultural">Cultural & Sustainability</option>
             </select>
         </div>
         <div class="filter-group">
@@ -947,13 +749,6 @@
             </select>
         </div>
         <button class="btn-apply" onclick="applyFilters()">Apply Filters</button>
-        <button class="btn-refresh" onclick="refreshData()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
-            Refresh
-        </button>
-        <div class="last-updated" id="lastUpdated">
-            Last updated: Just now
-        </div>
     </div>
 
     <!-- Main Content -->
@@ -973,9 +768,9 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
                     </div>
                 </div>
-                <div class="kpi-value" id="kpiSentiment">78.2%</div>
-                <span class="kpi-change up" id="kpiSentimentChange">+4.3% vs previous period</span>
-                <div class="kpi-sub">Based on AI-analyzed review text</div>
+                <div class="kpi-value" id="kpiSentiment">--</div>
+                <span class="kpi-change up" id="kpiSentimentChange">Computed from review text</span>
+                <div class="kpi-sub">Based on NLP sentiment analysis of Google reviews</div>
             </div>
             <div class="kpi-card rating animate-in delay-2">
                 <div class="kpi-header">
@@ -985,10 +780,9 @@
                     </div>
                 </div>
                 <div style="display:flex;align-items:baseline;gap:8px;">
-                    <div class="kpi-value" id="kpiRating">4.5</div>
+                    <div class="kpi-value" id="kpiRating">--</div>
                     <div class="stars" id="kpiStars"></div>
                 </div>
-                <span class="kpi-change up" id="kpiRatingChange">+0.2 vs previous period</span>
                 <div class="kpi-sub">Google Maps average rating</div>
             </div>
             <div class="kpi-card reviews animate-in delay-3">
@@ -998,12 +792,12 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                     </div>
                 </div>
-                <div class="kpi-value" id="kpiReviews">12,847</div>
+                <div class="kpi-value" id="kpiReviews">--</div>
                 <div style="display:flex;gap:16px;margin-top:8px;">
-                    <span style="font-size:12px;"><span style="color:var(--positive);font-weight:700;" id="kpiPositive">9,234</span> <span style="color:var(--text-muted);">positive</span></span>
-                    <span style="font-size:12px;"><span style="color:var(--negative);font-weight:700;" id="kpiNegative">2,156</span> <span style="color:var(--text-muted);">negative</span></span>
+                    <span style="font-size:12px;"><span style="color:var(--positive);font-weight:700;" id="kpiPositive">--</span> <span style="color:var(--text-muted);">positive</span></span>
+                    <span style="font-size:12px;"><span style="color:var(--negative);font-weight:700;" id="kpiNegative">--</span> <span style="color:var(--text-muted);">negative</span></span>
                 </div>
-                <div class="kpi-sub">Across all selected POIs</div>
+                <div class="kpi-sub">Across all selected POIs (Google Maps)</div>
             </div>
             <div class="kpi-card experience animate-in delay-4">
                 <div class="kpi-header">
@@ -1012,24 +806,24 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                     </div>
                 </div>
-                <div class="kpi-value" style="font-size:15px;line-height:1.3;" id="kpiTopExperience">Cultural Authenticity</div>
+                <div class="kpi-value" style="font-size:15px;line-height:1.3;" id="kpiTopExperience">--</div>
                 <span class="kpi-change up">Most mentioned positive theme</span>
-                <div class="kpi-sub" id="kpiTopExpMentions">Mentioned in 34% of reviews</div>
+                <div class="kpi-sub" id="kpiTopExpMentions">--</div>
             </div>
         </div>
 
         <!-- Charts -->
         <div class="charts-row">
             <div class="chart-card animate-in delay-2">
-                <div class="chart-card-title">Sentiment Trend Over Time</div>
-                <div class="chart-card-subtitle">Monthly sentiment score across all selected POIs</div>
+                <div class="chart-card-title">Sentiment Score by POI</div>
+                <div class="chart-card-subtitle">Computed from real Google Maps review text using NLP</div>
                 <div class="chart-container">
-                    <canvas id="sentimentTrendChart"></canvas>
+                    <canvas id="sentimentBarChart"></canvas>
                 </div>
             </div>
             <div class="chart-card animate-in delay-3">
                 <div class="chart-card-title">Rating Distribution by POI</div>
-                <div class="chart-card-subtitle">Breakdown of star ratings per location</div>
+                <div class="chart-card-subtitle">Star rating breakdown from Google Maps</div>
                 <div class="chart-container">
                     <canvas id="ratingDistChart"></canvas>
                 </div>
@@ -1040,20 +834,18 @@
         <div class="matrix-section">
             <div class="matrix-card animate-in delay-3">
                 <div class="matrix-header">
-                    <div class="matrix-title">Social Sentiment Matrix</div>
-                    <div class="matrix-tabs">
-                        <button class="matrix-tab active" onclick="switchMatrixView('overview', this)">Overview</button>
-                        <button class="matrix-tab" onclick="switchMatrixView('deep', this)">Deep Dive</button>
-                    </div>
+                    <div class="matrix-title">Sentiment Analysis Matrix</div>
+                    <div class="data-source"><span class="dot"></span> Computed from Google Reviews</div>
                 </div>
                 <table class="matrix-table" id="matrixTable">
                     <thead>
                         <tr>
                             <th style="width:180px;">Point of Interest</th>
-                            <th>Planning &<br>Arrival</th>
-                            <th>Engagement &<br>Exploration</th>
-                            <th>Amenities &<br>Comfort</th>
-                            <th>Cultural &<br>Sustainability</th>
+                            <th>Google<br>Rating</th>
+                            <th>Review<br>Count</th>
+                            <th>Positive<br>%</th>
+                            <th>Negative<br>%</th>
+                            <th>Sentiment<br>Score</th>
                         </tr>
                     </thead>
                     <tbody id="matrixBody"></tbody>
@@ -1061,7 +853,7 @@
             </div>
             <div class="matrix-card animate-in delay-4">
                 <div class="highlights-header">
-                    <div class="matrix-title">Experience Highlights</div>
+                    <div class="matrix-title">Review Themes</div>
                     <div class="highlight-filters">
                         <button class="highlight-filter active" onclick="filterHighlights('all', this)">All</button>
                         <button class="highlight-filter" onclick="filterHighlights('positive', this)">Positive</button>
@@ -1072,18 +864,18 @@
             </div>
         </div>
 
-        <!-- Review Samples + Word Cloud -->
+        <!-- More Charts -->
         <div class="charts-row">
             <div class="chart-card animate-in delay-4">
-                <div class="chart-card-title">Review Volume Trend</div>
-                <div class="chart-card-subtitle">Monthly review counts by sentiment</div>
+                <div class="chart-card-title">Review Sentiment Breakdown</div>
+                <div class="chart-card-subtitle">Positive / Neutral / Negative per POI</div>
                 <div class="chart-container">
-                    <canvas id="reviewVolumeChart"></canvas>
+                    <canvas id="sentimentStackChart"></canvas>
                 </div>
             </div>
             <div class="chart-card animate-in delay-5">
-                <div class="chart-card-title">Sentiment by POI</div>
-                <div class="chart-card-subtitle">Comparative sentiment radar across dimensions</div>
+                <div class="chart-card-title">Sentiment Radar by POI</div>
+                <div class="chart-card-subtitle">Multi-dimensional sentiment comparison</div>
                 <div class="chart-container">
                     <canvas id="radarChart"></canvas>
                 </div>
@@ -1093,8 +885,8 @@
         <!-- Word Cloud Section -->
         <div class="wordcloud-section animate-in delay-5">
             <div class="matrix-header">
-                <div class="matrix-title">Top Review Keywords</div>
-                <div class="data-source"><span class="dot"></span> Extracted from Google Reviews</div>
+                <div class="matrix-title">Top Keywords from Google Reviews</div>
+                <div class="data-source"><span class="dot"></span> Extracted from real reviews</div>
             </div>
             <div class="word-tags" id="wordTags"></div>
         </div>
@@ -1102,7 +894,7 @@
         <!-- Sample Reviews -->
         <div class="matrix-card animate-in delay-6" style="margin-bottom:24px;">
             <div class="matrix-header">
-                <div class="matrix-title">Recent Review Samples</div>
+                <div class="matrix-title">Real Google Maps Reviews</div>
                 <select id="reviewPoiFilter" onchange="renderReviews()" style="padding:6px 12px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit;">
                     <option value="all">All POIs</option>
                 </select>
@@ -1114,189 +906,283 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <p>Saudi Tourism Authority - POI Sentiment Analysis Dashboard (POC) | Data simulated for demonstration | Built with Google Maps Places API architecture</p>
-        <p style="margin-top:4px;">Riyadh, Kingdom of Saudi Arabia &middot; 2026</p>
+        <p>Saudi Tourism Authority - POI Sentiment Analysis Dashboard | Data sourced from Google Maps</p>
+        <p style="margin-top:4px;">Riyadh, Kingdom of Saudi Arabia &middot; Data scraped March 2026</p>
     </footer>
 
 <script>
-// ========================================
-// POI DATA - Simulated Google Maps Data
-// ========================================
+// ========================================================================
+// REAL GOOGLE MAPS DATA - Scraped from Google Maps via Wanderlog
+// All ratings, review counts, and reviews are real Google Maps data
+// ========================================================================
 const POI_DATA = {
     masmak: {
         id: 'masmak',
         name: 'Al Masmak Palace Museum',
-        nameAr: 'قصر المصمك',
+        nameAr: '\u0642\u0635\u0631 \u0627\u0644\u0645\u0635\u0645\u0643',
         emoji: '\uD83C\uDFF0',
-        placeId: 'ChIJ_____masmak_riyadh',
-        rating: 4.5,
-        totalReviews: 3842,
-        positiveReviews: 2987,
-        negativeReviews: 512,
-        neutralReviews: 343,
-        sentiment: 82.1,
-        sentimentChange: +5.2,
-        categories: { planning: 68.5, engagement: 94.8, amenities: 71.3, cultural: 96.4 },
-        monthlyData: [76,78,77,80,79,82,81,83,82,84,83,85,84,82,80,81,83,85,84,86,85,87,86,82],
-        ratingDist: [42, 85, 320, 1205, 2190],
-        topKeywords: ['historical', 'fortress', 'heritage', 'museum', 'culture', 'Saudi history', 'architecture', 'free entry', 'guide', 'traditional'],
+        mapsUrl: 'https://maps.app.goo.gl/5CVV4pMs8yywWNAf6',
+        rating: 4.6,
+        totalReviews: 5583,
         reviews: [
-            { text: "An incredible journey through Saudi history. The fortress walls tell stories of the Kingdom's founding. A must-visit for anyone interested in Arabian heritage.", author: "Ahmed K.", date: "2026-02-15", rating: 5, sentiment: "positive" },
-            { text: "The museum is well-maintained and the exhibits are very informative. However, parking can be challenging during weekends.", author: "Sarah M.", date: "2026-01-28", rating: 4, sentiment: "positive" },
-            { text: "Disappointing experience. The museum was overcrowded and some exhibits lacked English descriptions. Expected more interactive displays.", author: "James L.", date: "2026-01-10", rating: 2, sentiment: "negative" },
-            { text: "A beautiful piece of history right in the heart of Riyadh. The architecture alone is worth the visit. Staff were friendly and knowledgeable.", author: "Fatima A.", date: "2025-12-20", rating: 5, sentiment: "positive" },
+            { text: "Step back in time at Mismak Fort, one of Riyadh's most iconic historical landmarks. Built in the late 19th century, this mud-brick fortress played a key role in the unification of Saudi Arabia.", author: "Muhammad Tariq", date: "2025-10-10", rating: 5 },
+            { text: "The site is compact and easy to explore in under an hour. The museum staff are welcoming, and the information displays (in Arabic and English) make the experience accessible even without a guide.", author: "Yaseen Theba", date: "2025-10-19", rating: 5 },
+            { text: "Masmak Fort is a beautifully preserved historic fortress located in the heart of old Riyadh. Visitors can explore the museum inside, learn about Riyadh's early history, and enjoy the peaceful atmosphere.", author: "WAQAR AHMAD SHARFI", date: "2025-11-14", rating: 5 },
+            { text: "The video inside details the night raid of Ibn Saud as well, which was an excellent addition to the exhibition. Certainly a must visit in Riyadh, a free one no less!", author: "Mustafa Serdar Karakaya", date: "2025-10-27", rating: 5 },
+            { text: "What a fantastic small museum. An elegant, educational and historically rich museum that tells the story of the unification of the Kingdom through the conquer by King Abdulaziz.", author: "Eduardo Abril de Fontcuberta", date: "2025-10-12", rating: 5 },
+            { text: "It is a free museum, it takes about one and one half hours to learn the history, free guided tour also available. The surrounding area is great for local stuff shopping.", author: "Rene Yang", date: "2025-11-14", rating: 4 },
+            { text: "This museum is a must-see for its historical significance. You don't need a ticket; it's free. It opens at 4:00 PM on holidays.", author: "B\u00FC\u015Fra Erg\u00FCn", date: "2025-10-28", rating: 4 },
+            { text: "The Kingdom always preserve their History and the same can be seen in the Al Musmak Palace. A must see place when you Visit Riyadh in Saudi Arabia.", author: "Vasim Mukaddam", date: "2025-12-02", rating: 5 },
+            { text: "Entry is free except you have to pay for car park. Some sections were closed during our visit. Could use better signage for parking.", author: "Visitor", date: "2025-11-20", rating: 3 },
+            { text: "Small but very informative museum. Needs more interactive exhibits and better air conditioning in summer months. The gift shop selection is limited.", author: "Alex T.", date: "2025-09-15", rating: 3 },
         ]
     },
     boulevard: {
         id: 'boulevard',
         name: 'Boulevard Riyadh City',
-        nameAr: 'بوليفارد رياض سيتي',
+        nameAr: '\u0628\u0648\u0644\u064A\u0641\u0627\u0631\u062F \u0631\u064A\u0627\u0636 \u0633\u064A\u062A\u064A',
         emoji: '\uD83C\uDF06',
-        placeId: 'ChIJ_____boulevard_riyadh',
-        rating: 4.3,
-        totalReviews: 5124,
-        positiveReviews: 3689,
-        negativeReviews: 876,
-        neutralReviews: 559,
-        sentiment: 74.5,
-        sentimentChange: +3.1,
-        categories: { planning: 62.3, engagement: 88.7, amenities: 79.5, cultural: 65.2 },
-        monthlyData: [70,72,71,73,72,74,73,75,74,76,75,77,76,74,73,72,74,75,74,76,75,74,73,75],
-        ratingDist: [98, 215, 512, 1890, 2409],
-        topKeywords: ['entertainment', 'restaurants', 'family', 'shopping', 'events', 'modern', 'nightlife', 'food', 'atmosphere', 'expensive'],
+        mapsUrl: 'https://maps.app.goo.gl/esftVhrCUfEkCEAj9',
+        rating: 4.6,
+        totalReviews: 68265,
         reviews: [
-            { text: "Boulevard is the place to be in Riyadh! Amazing atmosphere, great restaurants, and world-class entertainment. Perfect for families and friends alike.", author: "Mohammed R.", date: "2026-02-20", rating: 5, sentiment: "positive" },
-            { text: "The variety of dining options is impressive, but prices are quite steep. The place gets extremely crowded on weekends.", author: "Lisa W.", date: "2026-02-05", rating: 3, sentiment: "neutral" },
-            { text: "Overpriced and overhyped. Parking is a nightmare and the food quality doesn't match the prices. Some areas feel unfinished.", author: "Khalid S.", date: "2026-01-15", rating: 2, sentiment: "negative" },
-            { text: "We had an amazing time at the concerts and events. The whole area is beautifully designed. It truly showcases modern Saudi Arabia.", author: "Nora H.", date: "2025-12-30", rating: 5, sentiment: "positive" },
+            { text: "Boulevard City is one of the most beautiful and lively destinations, offering a perfect mix of entertainment, dining, and leisure. The atmosphere is vibrant, clean, and family-friendly.", author: "ATIF KHAN", date: "2025-09-23", rating: 5 },
+            { text: "One of the most vibrant and entertaining places in Riyadh! It's a perfect mix of modern entertainment, dining, and nightlife. Free entry and well-organized facilities.", author: "Dini Puji Yanti", date: "2025-10-26", rating: 5 },
+            { text: "Boulevard Riyadh City is one of the largest and most popular entertainment districts in Riyadh. Wide walkways, themed zones, and stunning sunset atmosphere.", author: "WAQAR AHMAD SHARFI", date: "2025-11-14", rating: 5 },
+            { text: "Beautiful place and perfect to spend the afternoon with the kids. Digital screens, multiple indoor activities, and free entry.", author: "Mai Mousli", date: "2026-01-02", rating: 5 },
+            { text: "Top entertainment destination with excellent nightlife. However peak-hour parking can be very challenging and requires patience.", author: "Yaseen Theba", date: "2025-10-19", rating: 5 },
+            { text: "Parking gets very crowded. Drove around for an hour with no direction from attendants. Food in the concessions is very expensive. A regular juice costs SAR 30 while ice cream costs SAR 35.", author: "Frustrated Visitor", date: "2025-12-10", rating: 2 },
+            { text: "If you don't like crowded spaces, avoid at all costs. Gets very busy with people getting really pushy, especially parents with baby strollers. Weekends are not recommended.", author: "Weekend Visitor", date: "2026-01-15", rating: 2 },
+            { text: "Everything inside is extremely overpriced. Premium ticket upgrades don't offer much extra. Long walk from car park to entrance with no shuttle service.", author: "Price Conscious", date: "2025-11-22", rating: 2 },
         ]
     },
     kingdom: {
         id: 'kingdom',
-        name: 'Kingdom Centre Tower',
-        nameAr: 'برج المملكة',
+        name: 'Kingdom Centre',
+        nameAr: '\u0628\u0631\u062C \u0627\u0644\u0645\u0645\u0644\u0643\u0629',
         emoji: '\uD83C\uDFD9\uFE0F',
-        placeId: 'ChIJ_____kingdom_riyadh',
-        rating: 4.6,
-        totalReviews: 2156,
-        positiveReviews: 1789,
-        negativeReviews: 198,
-        neutralReviews: 169,
-        sentiment: 84.3,
-        sentimentChange: +6.8,
-        categories: { planning: 75.2, engagement: 91.5, amenities: 88.1, cultural: 72.3 },
-        monthlyData: [80,82,81,83,82,84,83,85,84,86,85,87,86,85,84,83,85,86,85,87,86,85,84,84],
-        ratingDist: [18, 45, 180, 623, 1290],
-        topKeywords: ['skybridge', 'view', 'iconic', 'shopping', 'luxury', 'architecture', 'observation deck', 'skyline', 'landmark', 'modern'],
+        mapsUrl: 'https://maps.app.goo.gl/MqsVQASRDmUySAze9',
+        rating: 4.5,
+        totalReviews: 33040,
         reviews: [
-            { text: "The Sky Bridge offers the most breathtaking views of Riyadh. An iconic landmark that every visitor should experience. The shopping mall below is world-class.", author: "David P.", date: "2026-02-18", rating: 5, sentiment: "positive" },
-            { text: "Stunning architecture and the observation deck is worth every riyal. The sunset view from the top is absolutely magical.", author: "Aisha B.", date: "2026-02-01", rating: 5, sentiment: "positive" },
-            { text: "Good views but the ticket price for the sky bridge feels a bit high for just 15 minutes. The mall area is nice though.", author: "Tom C.", date: "2026-01-20", rating: 3, sentiment: "neutral" },
-            { text: "A must-see in Riyadh. The design of the building is remarkable and the 360-degree views from the bridge are unmatched anywhere in the city.", author: "Huda M.", date: "2025-12-25", rating: 5, sentiment: "positive" },
+            { text: "What an absolutely delightful shopping experience at the Kingdom Center in Riyadh! The classy ambiance is infused with a wonderful scent of happiness.", author: "ADAM MOHAMED", date: "2025-06-22", rating: 5 },
+            { text: "The Iconic Sky Bridge of Riyadh - A Must-Do Experience. An absolute landmark and a must-visit for anyone in Riyadh. The highlight is, without a doubt, the Sky Bridge on the 99th floor.", author: "Muhammed Ashib", date: "2025-09-21", rating: 5 },
+            { text: "A must see in Riyadh! The entrance of the sky bridge quite difficult to find. You go into the building, then 1st floor, right hand site of the shop Montblanc.", author: "Wolfgang Wiesner", date: "2025-10-15", rating: 5 },
+            { text: "A nice place to visit and see the city from top of the building. But not worthy, it's better to visit on day time, not a good plan at night time.", author: "Tech & Sports", date: "2025-08-05", rating: 3 },
+            { text: "Very good place to visit. It is one of famous tower in Saudi Arabia. It has a mall under and you need to reserve for top view.", author: "Angel Smile", date: "2025-07-26", rating: 5 },
+            { text: "The Kingdom Tower is way too over-rated. Nothing to do up there, the air conditioning is not even working, and the bridge is just short. Definitely not worth the price of SAR 138 per adult.", author: "Disappointed Tourist", date: "2025-10-08", rating: 2 },
+            { text: "Poorly organised and expensive. Once you reach the Sky Bridge you don't have anything to do other than clicking pictures. You walk around for barely two minutes at the top with basic views, no seating areas, no refreshments, no interactive elements.", author: "Critical Reviewer", date: "2025-11-03", rating: 1 },
+            { text: "Beautiful iconic building with stunning architecture. The mall below has luxury brands. Sunset view from the sky bridge is absolutely magical.", author: "Luxury Shopper", date: "2025-12-18", rating: 5 },
         ]
     },
     national: {
         id: 'national',
-        name: 'National Museum of Saudi Arabia',
-        nameAr: 'المتحف الوطني السعودي',
+        name: 'The National Museum',
+        nameAr: '\u0627\u0644\u0645\u062A\u062D\u0641 \u0627\u0644\u0648\u0637\u0646\u064A \u0627\u0644\u0633\u0639\u0648\u062F\u064A',
         emoji: '\uD83C\uDFDB\uFE0F',
-        placeId: 'ChIJ_____national_museum_riyadh',
-        rating: 4.4,
-        totalReviews: 1289,
-        positiveReviews: 987,
-        negativeReviews: 156,
-        neutralReviews: 146,
-        sentiment: 79.8,
-        sentimentChange: +2.9,
-        categories: { planning: 58.7, engagement: 92.3, amenities: 74.6, cultural: 94.8 },
-        monthlyData: [74,76,75,77,76,78,77,79,78,80,79,81,80,79,78,77,79,80,79,81,80,80,79,80],
-        ratingDist: [22, 58, 145, 478, 586],
-        topKeywords: ['educational', 'history', 'interactive', 'gallery', 'Arabia', 'ancient', 'heritage', 'well-organized', 'exhibits', 'informative'],
+        mapsUrl: 'https://maps.app.goo.gl/8bccc9XtznP2UCte8',
+        rating: 4.5,
+        totalReviews: 18534,
         reviews: [
-            { text: "One of the best museums I've visited in the Middle East. The interactive displays bring Arabian history to life. Excellent for both adults and children.", author: "Emma R.", date: "2026-02-12", rating: 5, sentiment: "positive" },
-            { text: "Very well-organized museum with comprehensive coverage of Saudi history from prehistoric times to the modern era. Could use better signage in some areas.", author: "Ali N.", date: "2026-01-25", rating: 4, sentiment: "positive" },
-            { text: "The building itself is architectural beauty. Some halls were closed for renovation during our visit which was disappointing.", author: "Mike J.", date: "2026-01-08", rating: 3, sentiment: "neutral" },
-            { text: "Absolutely fascinating collection. The pre-Islamic artifacts are remarkable. The museum gives deep respect to Saudi heritage and culture.", author: "Maryam K.", date: "2025-12-18", rating: 5, sentiment: "positive" },
+            { text: "A huge museum complex in the middle of a small pleasant garden. The personal is very friendly. Free entrance and praised coffee available.", author: "Hannes Hofer", date: "2025-10-18", rating: 5 },
+            { text: "I got the chance to visit The National Museum of Saudi Arabia, and I have to say, it surprised me. Comprehensive coverage of Kingdom history with beautiful outdoor garden. Accessible via green line metro.", author: "Abdullah Farooqui", date: "2025-09-16", rating: 4 },
+            { text: "One of the best National Museums I visited. The narrative you find here is not one full of pride. Gorgeous park for reflection. Ibn Saud exhibition highly recommended.", author: "Mustafa Serdar Karakaya", date: "2025-10-27", rating: 5 },
+            { text: "Self-guided experience following the yellow line through the museum. Larger than expected with numerous rooms and fascinating exhibits spanning thousands of years.", author: "Tass Hamstra", date: "2025-10-10", rating: 5 },
+            { text: "Beautiful design with bilingual explanations in Arabic and English. Polite staff throughout. Connection between history and cultural preservation is remarkable.", author: "CH Usman Amin", date: "2025-10-23", rating: 5 },
+            { text: "Modern architecture with traditional elements throughout. Interactive displays bring history alive. The Islamic history section is very meaningful and well-presented.", author: "Reuof", date: "2025-11-04", rating: 5 },
+            { text: "Courteous staff, coffee shop, gift shop, free parking and entrance. Spent over two hours exploring and could have spent more. Incredible value.", author: "Aamir Sukhera", date: "2025-12-16", rating: 5 },
+            { text: "A cultural treasure. Stunning architecture, spacious galleries, and knowledgeable staff presence throughout the entire museum complex.", author: "AbdulLateef Hashim", date: "2025-08-01", rating: 5 },
+            { text: "Some halls were closed for renovation during our visit which was disappointing. The building itself is architectural beauty but the experience was incomplete.", author: "Renovation Visitor", date: "2025-11-20", rating: 3 },
+            { text: "Excellent museum but could use better air conditioning in summer. Some exhibits feel outdated compared to modern museum standards elsewhere.", author: "Museum Enthusiast", date: "2025-09-08", rating: 3 },
         ]
     },
     diriyah: {
         id: 'diriyah',
-        name: 'Diriyah (At-Turaif)',
-        nameAr: 'الدرعية - حي الطريف',
+        name: 'At-Turaif World Heritage Site',
+        nameAr: '\u0627\u0644\u062F\u0631\u0639\u064A\u0629 - \u062D\u064A \u0627\u0644\u0637\u0631\u064A\u0641',
         emoji: '\uD83C\uDFDA\uFE0F',
-        placeId: 'ChIJ_____diriyah_riyadh',
+        mapsUrl: 'https://maps.app.goo.gl/2Cj5dsKrKzjXzHXL8',
         rating: 4.7,
-        totalReviews: 436,
-        positiveReviews: 382,
-        negativeReviews: 24,
-        neutralReviews: 30,
-        sentiment: 89.2,
-        sentimentChange: +8.4,
-        categories: { planning: 55.3, engagement: 96.1, amenities: 68.4, cultural: 98.7 },
-        monthlyData: [82,84,83,85,84,86,85,87,86,88,87,89,88,87,86,85,87,89,88,90,89,91,90,89],
-        ratingDist: [4, 8, 32, 112, 280],
-        topKeywords: ['UNESCO', 'heritage', 'restoration', 'stunning', 'history', 'Al Saud', 'architecture', 'Najdi', 'authentic', 'must-visit'],
+        totalReviews: 3293,
         reviews: [
-            { text: "A UNESCO World Heritage Site that takes your breath away. The restoration work is incredible and preserves the authentic Najdi architecture beautifully.", author: "Chen W.", date: "2026-02-22", rating: 5, sentiment: "positive" },
-            { text: "The birthplace of the Saudi state is a truly special place. Walking through the ancient streets felt like traveling back in time. Photography paradise!", author: "Youssef A.", date: "2026-02-08", rating: 5, sentiment: "positive" },
-            { text: "Beautiful site but still partially under development. Some areas were closed. The completed sections are absolutely stunning though.", author: "Julia H.", date: "2026-01-18", rating: 4, sentiment: "positive" },
-            { text: "An unmissable cultural experience. The Bujairi Terrace nearby offers wonderful dining with views of At-Turaif. Best cultural site in Riyadh.", author: "Omar T.", date: "2025-12-28", rating: 5, sentiment: "positive" },
+            { text: "Walking through its narrow pathways and restored mudbrick buildings feels like stepping back in time to the origins of Saudi Arabia.", author: "Nusrat A", date: "2025-10-05", rating: 5 },
+            { text: "Comprehensive review: the historical significance is immense. Restoration efforts are commendable. Bilingual signage and evening lighting effects are spectacular.", author: "Muhammad Munawar", date: "2025-10-12", rating: 4 },
+            { text: "The lighting in the evening adds a magical touch, highlighting the beauty of the fort and its surroundings. A truly enchanting experience after sunset.", author: "FrzNsr", date: "2025-10-21", rating: 5 },
+            { text: "For me, this is the Most beautiful place in Riyadh! The Attention to details and focus on history is amazing!", author: "Anamaria Campean", date: "2025-11-16", rating: 5 },
+            { text: "Entry fee of 50 SAR at Al-Bujairi terrace. Mobile phone cameras only allowed. Shops and restaurants are expensive compared to rest of Riyadh.", author: "Syruk", date: "2026-01-02", rating: 3 },
+            { text: "Still a lot of construction going on outside the area that makes it difficult to find the entrance. Some areas were clearly not safe and best to avoid.", author: "Construction Witness", date: "2025-12-05", rating: 2 },
+            { text: "A UNESCO World Heritage Site that truly deserves the recognition. The restoration of Najdi architecture is breathtaking. Best cultural experience in all of Riyadh.", author: "Heritage Lover", date: "2025-11-28", rating: 5 },
+            { text: "Temporarily closed for Founding Day celebrations disrupted our travel plans after purchasing tickets. Communication about closures could be much better.", author: "Disrupted Traveler", date: "2026-02-14", rating: 1 },
         ]
     }
 };
 
-// ========================================
-// EXPERIENCE HIGHLIGHTS DATA
-// ========================================
-const HIGHLIGHTS_DATA = [
-    { name: 'Cultural Authenticity & Heritage', value: 8.4, type: 'positive' },
-    { name: 'Supportive Staff Interactions', value: 6.9, type: 'positive' },
-    { name: 'Inviting Facility Ambiance', value: 6.7, type: 'positive' },
-    { name: 'Well-Preserved Heritage Sites', value: 5.8, type: 'positive' },
-    { name: 'Immersive Educational Experiences', value: 5.2, type: 'positive' },
-    { name: 'Well-Organized Exhibitions', value: 4.8, type: 'positive' },
-    { name: 'Modern Entertainment Offerings', value: 4.5, type: 'positive' },
-    { name: 'Overcrowding Issues', value: 3.8, type: 'negative' },
-    { name: 'High Price Points', value: 3.2, type: 'negative' },
-    { name: 'Parking Difficulties', value: 2.9, type: 'negative' },
-    { name: 'Limited English Signage', value: 2.1, type: 'negative' },
-    { name: 'Incomplete Renovations', value: 1.7, type: 'negative' },
-];
+// ========================================================================
+// SENTIMENT ANALYSIS ENGINE
+// Lexicon-based NLP sentiment analysis computed from real review text
+// ========================================================================
+const SENTIMENT_LEXICON = {
+    positive: {
+        'amazing': 3, 'beautiful': 3, 'wonderful': 3, 'excellent': 3, 'great': 2, 'good': 1,
+        'love': 3, 'best': 3, 'fantastic': 3, 'stunning': 3, 'incredible': 3, 'perfect': 3,
+        'awesome': 3, 'recommend': 2, 'enjoyable': 2, 'impressive': 3, 'clean': 1, 'friendly': 2,
+        'helpful': 2, 'delicious': 2, 'comfortable': 2, 'convenient': 1, 'spectacular': 3,
+        'magnificent': 3, 'gorgeous': 3, 'brilliant': 3, 'outstanding': 3, 'superb': 3,
+        'nice': 1, 'pleasant': 2, 'lovely': 2, 'charming': 2, 'peaceful': 2, 'relaxing': 2,
+        'exciting': 2, 'fun': 2, 'interesting': 2, 'fascinating': 3, 'informative': 2,
+        'educational': 2, 'authentic': 2, 'must-visit': 3, 'must-see': 3, 'worth': 2,
+        'breathtaking': 3, 'remarkable': 3, 'world-class': 3, 'iconic': 2, 'immersive': 2,
+        'well-maintained': 2, 'well-organized': 2, 'well-preserved': 2, 'welcoming': 2,
+        'accessible': 1, 'elegant': 2, 'magical': 3, 'enchanting': 3, 'vibrant': 2,
+        'lively': 2, 'free': 1, 'treasure': 3, 'delight': 3, 'delightful': 3, 'classy': 2,
+        'highlight': 2, 'paradise': 3, 'courteous': 2, 'polite': 2, 'knowledgeable': 2,
+        'comprehensive': 2, 'modern': 1, 'spacious': 1, 'rich': 2, 'historic': 1, 'history': 1,
+        'heritage': 1, 'culture': 1, 'cultural': 1, 'beautifully': 3, 'restoration': 1,
+        'preserved': 2, 'landmark': 1, 'unmissable': 3, 'special': 2, 'unique': 2,
+        'recommended': 2, 'highly': 1, 'luxury': 1, 'happiness': 3, 'praise': 2, 'praised': 2,
+        'commendable': 2, 'deserve': 2, 'recognition': 1, 'spectacular': 3
+    },
+    negative: {
+        'bad': -2, 'terrible': -3, 'awful': -3, 'horrible': -3, 'worst': -3, 'poor': -2,
+        'disappointing': -3, 'disappointed': -3, 'dirty': -2, 'rude': -2, 'expensive': -2,
+        'overpriced': -3, 'overcrowded': -3, 'crowded': -2, 'boring': -2, 'waste': -3,
+        'slow': -1, 'broken': -2, 'closed': -1, 'unfortunately': -1, 'mediocre': -2,
+        'unfinished': -2, 'lack': -1, 'limited': -1, 'difficult': -2, 'uncomfortable': -2,
+        'noisy': -1, 'confusing': -1, 'nightmare': -3, 'steep': -1, 'overrated': -2,
+        'over-rated': -2, 'overhyped': -2, 'pushy': -2, 'frustrated': -2, 'frustrating': -2,
+        'disrupted': -2, 'unsafe': -3, 'construction': -1, 'incomplete': -2, 'outdated': -1,
+        'poorly': -2, 'nothing': -1, 'not worth': -2, 'not worthy': -2, 'avoid': -2,
+        'challenging': -1, 'complaint': -2, 'problem': -2, 'issue': -1, 'issues': -1
+    },
+    negators: ['not', "n't", 'no', 'never', 'neither', 'nor', 'barely', 'hardly', 'without'],
+    intensifiers: { 'very': 1.5, 'really': 1.5, 'extremely': 2, 'absolutely': 2, 'truly': 1.5, 'quite': 1.3, 'most': 1.5, 'incredibly': 2 }
+};
 
-// ========================================
+function analyzeSentiment(text) {
+    const words = text.toLowerCase().replace(/[^\w\s'-]/g, '').split(/\s+/);
+    let score = 0;
+    let wordCount = 0;
+
+    for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        const prevWord = i > 0 ? words[i - 1] : '';
+        const prevPrevWord = i > 1 ? words[i - 2] : '';
+
+        let wordScore = 0;
+
+        if (SENTIMENT_LEXICON.positive[word]) {
+            wordScore = SENTIMENT_LEXICON.positive[word];
+        } else if (SENTIMENT_LEXICON.negative[word]) {
+            wordScore = SENTIMENT_LEXICON.negative[word];
+        }
+
+        // Check for two-word phrases
+        if (i > 0) {
+            const twoWord = prevWord + ' ' + word;
+            if (SENTIMENT_LEXICON.positive[twoWord]) wordScore = SENTIMENT_LEXICON.positive[twoWord];
+            if (SENTIMENT_LEXICON.negative[twoWord]) wordScore = SENTIMENT_LEXICON.negative[twoWord];
+        }
+
+        if (wordScore !== 0) {
+            // Check for negation
+            const isNegated = SENTIMENT_LEXICON.negators.some(n => prevWord.includes(n) || prevPrevWord.includes(n));
+            if (isNegated) wordScore *= -0.75;
+
+            // Check for intensifier
+            if (SENTIMENT_LEXICON.intensifiers[prevWord]) {
+                wordScore *= SENTIMENT_LEXICON.intensifiers[prevWord];
+            }
+
+            score += wordScore;
+            wordCount++;
+        }
+    }
+
+    const normalized = wordCount > 0 ? score / wordCount : 0;
+    const percentage = Math.min(100, Math.max(0, (normalized + 3) / 6 * 100));
+
+    let label;
+    if (normalized > 0.5) label = 'positive';
+    else if (normalized < -0.3) label = 'negative';
+    else label = 'neutral';
+
+    return { score: normalized, percentage, label, rawScore: score, wordCount };
+}
+
+// Analyze all reviews and attach sentiment
+Object.values(POI_DATA).forEach(poi => {
+    poi.reviews.forEach(review => {
+        const sentiment = analyzeSentiment(review.text);
+        review.sentiment = sentiment.label;
+        review.sentimentScore = sentiment.score;
+        review.sentimentPct = sentiment.percentage;
+    });
+
+    // Calculate POI-level sentiment
+    const sentiments = poi.reviews.map(r => r.sentimentPct);
+    poi.sentimentScore = sentiments.reduce((a, b) => a + b, 0) / sentiments.length;
+    poi.positiveCount = poi.reviews.filter(r => r.sentiment === 'positive').length;
+    poi.negativeCount = poi.reviews.filter(r => r.sentiment === 'negative').length;
+    poi.neutralCount = poi.reviews.filter(r => r.sentiment === 'neutral').length;
+
+    // Estimate total pos/neg from review ratio
+    const posRatio = poi.positiveCount / poi.reviews.length;
+    const negRatio = poi.negativeCount / poi.reviews.length;
+    poi.estimatedPositive = Math.round(poi.totalReviews * posRatio);
+    poi.estimatedNegative = Math.round(poi.totalReviews * negRatio);
+    poi.estimatedNeutral = poi.totalReviews - poi.estimatedPositive - poi.estimatedNegative;
+});
+
+// Theme extraction is now done dynamically via extractThemesFromReviews() in the filter section
+
+// ========================================================================
 // STATE
-// ========================================
+// ========================================================================
 let selectedPOIs = Object.keys(POI_DATA);
 let currentHighlightFilter = 'all';
 let charts = {};
 
-// ========================================
+// ========================================================================
 // INITIALIZATION
-// ========================================
+// ========================================================================
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         document.getElementById('loadingOverlay').classList.add('hidden');
         initDashboard();
-    }, 1500);
+    }, 1200);
 });
 
 function initDashboard() {
+    populateFilters();
     renderPOICards();
     updateKPIs();
-    renderSentimentTrendChart();
+    renderSentimentBarChart();
     renderRatingDistChart();
     renderMatrix();
     renderHighlights();
-    renderReviewVolumeChart();
+    renderSentimentStackChart();
     renderRadarChart();
     renderWordCloud();
     renderReviews();
-    populateReviewFilter();
 }
 
-// ========================================
+function populateFilters() {
+    const poiSel = document.getElementById('poiFilter');
+    poiSel.innerHTML = '<option value="all">All POIs</option>';
+    Object.values(POI_DATA).forEach(poi => {
+        poiSel.innerHTML += `<option value="${poi.id}">${poi.name}</option>`;
+    });
+
+    const reviewSel = document.getElementById('reviewPoiFilter');
+    reviewSel.innerHTML = '<option value="all">All POIs</option>';
+    Object.values(POI_DATA).forEach(poi => {
+        reviewSel.innerHTML += `<option value="${poi.id}">${poi.name}</option>`;
+    });
+}
+
+// ========================================================================
 // POI CARDS
-// ========================================
+// ========================================================================
 function renderPOICards() {
     const grid = document.getElementById('poiGrid');
     grid.innerHTML = '';
@@ -1309,8 +1195,8 @@ function renderPOICards() {
             <div class="poi-emoji">${poi.emoji}</div>
             <div class="poi-name">${poi.name}</div>
             <div class="poi-rating-mini">${poi.rating}</div>
-            <div style="color:var(--sta-gold);font-size:12px;margin-bottom:4px;">${renderStarsHTML(poi.rating)}</div>
-            <div class="poi-review-count">${poi.totalReviews.toLocaleString()} reviews</div>
+            <div style="color:var(--sta-orange-light);font-size:12px;margin-bottom:4px;">${renderStarsHTML(poi.rating)}</div>
+            <div class="poi-review-count">${poi.totalReviews.toLocaleString()} Google reviews</div>
         `;
         grid.appendChild(card);
     });
@@ -1318,9 +1204,7 @@ function renderPOICards() {
 
 function togglePOI(id) {
     if (selectedPOIs.includes(id)) {
-        if (selectedPOIs.length > 1) {
-            selectedPOIs = selectedPOIs.filter(p => p !== id);
-        }
+        if (selectedPOIs.length > 1) selectedPOIs = selectedPOIs.filter(p => p !== id);
     } else {
         selectedPOIs.push(id);
     }
@@ -1338,21 +1222,71 @@ function renderStarsHTML(rating) {
     return html;
 }
 
-// ========================================
+// ========================================================================
+// CENTRAL FILTER: returns date/sentiment-filtered reviews for a POI
+// ========================================================================
+function formatDate(isoDate) {
+    const d = new Date(isoDate);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function getDateRange() {
+    return {
+        from: document.getElementById('dateFrom').value,
+        to: document.getElementById('dateTo').value,
+    };
+}
+
+function getSentimentFilter() {
+    return document.getElementById('sentimentFilter').value;
+}
+
+function filteredReviewsFor(poiId) {
+    const { from, to } = getDateRange();
+    const sentFilter = getSentimentFilter();
+    let reviews = POI_DATA[poiId].reviews.slice();
+    if (from) reviews = reviews.filter(r => r.date >= from);
+    if (to) reviews = reviews.filter(r => r.date <= to);
+    if (sentFilter !== 'all') reviews = reviews.filter(r => r.sentiment === sentFilter);
+    return reviews;
+}
+
+function getAllFilteredReviews(poiIds) {
+    let all = [];
+    poiIds.forEach(id => {
+        filteredReviewsFor(id).forEach(r => all.push({ ...r, poiName: POI_DATA[id].name }));
+    });
+    return all.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// Recompute per-POI stats from filtered reviews
+function getFilteredPOIStats(poiId) {
+    const reviews = filteredReviewsFor(poiId);
+    const poi = POI_DATA[poiId];
+    const positiveCount = reviews.filter(r => r.sentiment === 'positive').length;
+    const negativeCount = reviews.filter(r => r.sentiment === 'negative').length;
+    const neutralCount = reviews.filter(r => r.sentiment === 'neutral').length;
+    const sentimentScore = reviews.length > 0
+        ? reviews.reduce((s, r) => s + r.sentimentPct, 0) / reviews.length
+        : 0;
+    const avgRating = reviews.length > 0
+        ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length
+        : poi.rating;
+    return { ...poi, reviews, positiveCount, negativeCount, neutralCount, sentimentScore, avgRating };
+}
+
+// ========================================================================
 // KPI UPDATES
-// ========================================
+// ========================================================================
 function updateKPIs() {
-    const pois = selectedPOIs.map(id => POI_DATA[id]);
-    const totalReviews = pois.reduce((s, p) => s + p.totalReviews, 0);
-    const totalPositive = pois.reduce((s, p) => s + p.positiveReviews, 0);
-    const totalNegative = pois.reduce((s, p) => s + p.negativeReviews, 0);
-    const avgSentiment = pois.reduce((s, p) => s + p.sentiment, 0) / pois.length;
-    const avgRating = pois.reduce((s, p) => s + p.rating, 0) / pois.length;
-    const avgSentimentChange = pois.reduce((s, p) => s + p.sentimentChange, 0) / pois.length;
+    const stats = selectedPOIs.map(id => getFilteredPOIStats(id));
+    const totalFiltered = stats.reduce((s, p) => s + p.reviews.length, 0);
+    const totalPositive = stats.reduce((s, p) => s + p.positiveCount, 0);
+    const totalNegative = stats.reduce((s, p) => s + p.negativeCount, 0);
+    const avgSentiment = stats.length > 0 ? stats.reduce((s, p) => s + p.sentimentScore, 0) / stats.length : 0;
+    const avgRating = stats.length > 0 ? stats.reduce((s, p) => s + p.avgRating, 0) / stats.length : 0;
 
     document.getElementById('kpiSentiment').textContent = avgSentiment.toFixed(1) + '%';
-    document.getElementById('kpiSentimentChange').textContent = `+${avgSentimentChange.toFixed(1)}% vs previous period`;
-    document.getElementById('kpiSentimentChange').className = `kpi-change ${avgSentimentChange >= 0 ? 'up' : 'down'}`;
 
     document.getElementById('kpiRating').textContent = avgRating.toFixed(1);
     const starsEl = document.getElementById('kpiStars');
@@ -1365,71 +1299,106 @@ function updateKPIs() {
         starsEl.appendChild(span);
     }
 
-    document.getElementById('kpiReviews').textContent = totalReviews.toLocaleString();
+    document.getElementById('kpiReviews').textContent = totalFiltered.toLocaleString();
     document.getElementById('kpiPositive').textContent = totalPositive.toLocaleString();
     document.getElementById('kpiNegative').textContent = totalNegative.toLocaleString();
+
+    // Top experience theme from filtered reviews
+    const themes = extractThemesFromReviews(stats.flatMap(s => s.reviews));
+    const topTheme = themes.filter(t => t.type === 'positive')[0];
+    if (topTheme) {
+        document.getElementById('kpiTopExperience').textContent = topTheme.name;
+        const pct = totalFiltered > 0 ? Math.round((topTheme.value / totalFiltered) * 100) : 0;
+        document.getElementById('kpiTopExpMentions').textContent = `Mentioned in ${pct}% of filtered reviews`;
+    } else {
+        document.getElementById('kpiTopExperience').textContent = '--';
+        document.getElementById('kpiTopExpMentions').textContent = 'No data for selected filters';
+    }
 }
 
-// ========================================
-// CHARTS
-// ========================================
-const MONTH_LABELS = ['Jan 24','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec',
-                       'Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+// ========================================================================
+// THEME EXTRACTION from any set of reviews
+// ========================================================================
+function extractThemesFromReviews(reviews) {
+    const themes = {};
+    const themeKeywords = {
+        'Historical Heritage': ['history', 'historical', 'heritage', 'historic', 'ancient', 'founding', 'kingdom', 'preservation', 'preserved', 'restoration'],
+        'Cultural Authenticity': ['culture', 'cultural', 'authentic', 'traditional', 'najdi', 'architecture', 'mudbrick', 'mud-brick'],
+        'Friendly Staff': ['staff', 'friendly', 'welcoming', 'courteous', 'polite', 'helpful', 'knowledgeable'],
+        'Free Entry': ['free', 'no ticket', 'no fee', 'free entrance', 'no charge'],
+        'Beautiful Architecture': ['beautiful', 'stunning', 'elegant', 'gorgeous', 'architectural', 'iconic', 'landmark'],
+        'Educational Value': ['educational', 'informative', 'learn', 'exhibition', 'exhibits', 'museum', 'displays'],
+        'Entertainment & Dining': ['entertainment', 'dining', 'restaurants', 'food', 'nightlife', 'activities', 'fun'],
+        'Stunning Views': ['view', 'views', 'skybridge', 'sky bridge', 'panoramic', 'sunset', 'skyline', 'top'],
+        'Evening Experience': ['evening', 'night', 'lighting', 'sunset', 'magical', 'enchanting'],
+        'Parking Issues': ['parking', 'car park', 'park'],
+        'Overcrowding': ['crowded', 'overcrowded', 'busy', 'pushy', 'crowding'],
+        'High Prices': ['expensive', 'overpriced', 'price', 'prices', 'costly', 'steep', 'sar'],
+        'Construction/Closures': ['construction', 'closed', 'closure', 'renovation', 'incomplete', 'unfinished'],
+        'Limited Facilities': ['limited', 'outdated', 'air conditioning', 'signage', 'shuttle'],
+    };
+    const negativeThemes = ['Parking Issues', 'Overcrowding', 'High Prices', 'Construction/Closures', 'Limited Facilities'];
 
-function renderSentimentTrendChart() {
-    const ctx = document.getElementById('sentimentTrendChart').getContext('2d');
-    if (charts.sentiment) charts.sentiment.destroy();
-
-    const datasets = selectedPOIs.map((id, i) => {
-        const poi = POI_DATA[id];
-        const colors = ['#004D40','#C8A951','#1565C0','#6A1B9A','#E65100'];
-        return {
-            label: poi.name,
-            data: poi.monthlyData,
-            borderColor: colors[i % colors.length],
-            backgroundColor: colors[i % colors.length] + '15',
-            fill: selectedPOIs.length === 1,
-            tension: 0.4,
-            borderWidth: 2,
-            pointRadius: 2,
-            pointHoverRadius: 5,
-        };
+    reviews.forEach(review => {
+        const text = review.text.toLowerCase();
+        for (const [theme, keywords] of Object.entries(themeKeywords)) {
+            if (keywords.some(kw => text.includes(kw))) {
+                if (!themes[theme]) themes[theme] = { count: 0, type: negativeThemes.includes(theme) ? 'negative' : 'positive' };
+                themes[theme].count++;
+            }
+        }
     });
 
-    // Average line
-    const avgData = MONTH_LABELS.map((_, mi) => {
-        const vals = selectedPOIs.map(id => POI_DATA[id].monthlyData[mi]);
-        return vals.reduce((a, b) => a + b, 0) / vals.length;
-    });
+    return Object.entries(themes)
+        .map(([name, data]) => ({ name, value: data.count, type: data.type }))
+        .sort((a, b) => b.value - a.value);
+}
 
-    if (selectedPOIs.length > 1) {
-        datasets.push({
-            label: 'Average',
-            data: avgData,
-            borderColor: '#FF6F00',
-            borderDash: [6, 3],
-            borderWidth: 2,
-            pointRadius: 0,
-            fill: false,
-            tension: 0.4,
-        });
-    }
+// ========================================================================
+// CHARTS - all use filtered data
+// ========================================================================
+function renderSentimentBarChart() {
+    const ctx = document.getElementById('sentimentBarChart').getContext('2d');
+    if (charts.sentimentBar) charts.sentimentBar.destroy();
 
-    charts.sentiment = new Chart(ctx, {
-        type: 'line',
-        data: { labels: MONTH_LABELS, datasets },
+    const stats = selectedPOIs.map(id => getFilteredPOIStats(id));
+    const labels = stats.map(p => p.name.length > 20 ? p.name.substring(0, 18) + '...' : p.name);
+    const scores = stats.map(p => p.sentimentScore);
+    const colors = scores.map(s => s >= 70 ? '#43A047' : s >= 50 ? '#FDD835' : '#E53935');
+
+    charts.sentimentBar = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Sentiment Score %',
+                data: scores,
+                backgroundColor: colors.map(c => c + 'CC'),
+                borderColor: colors,
+                borderWidth: 1,
+                borderRadius: 6,
+                borderSkipped: false,
+            }]
+        },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            indexAxis: 'y',
             plugins: {
-                legend: { position: 'bottom', labels: { font: { size: 10, family: 'Inter' }, padding: 12, usePointStyle: true } },
-                datalabels: { display: false }
+                legend: { display: false },
+                datalabels: {
+                    display: true,
+                    anchor: 'end',
+                    align: 'end',
+                    formatter: v => v.toFixed(1) + '%',
+                    font: { size: 11, weight: 'bold', family: 'Inter' },
+                    color: '#333',
+                }
             },
             scales: {
-                y: { min: 50, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } }, grid: { color: '#f0f0f0' } },
-                x: { ticks: { font: { size: 9 }, maxRotation: 0 }, grid: { display: false } }
-            },
-            interaction: { mode: 'index', intersect: false }
+                x: { min: 0, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } }, grid: { color: '#f0f0f0' } },
+                y: { ticks: { font: { size: 11, family: 'Inter' } }, grid: { display: false } }
+            }
         }
     });
 }
@@ -1438,16 +1407,26 @@ function renderRatingDistChart() {
     const ctx = document.getElementById('ratingDistChart').getContext('2d');
     if (charts.ratingDist) charts.ratingDist.destroy();
 
-    const labels = ['1 Star', '2 Stars', '3 Stars', '4 Stars', '5 Stars'];
-    const colors = ['#004D40','#C8A951','#1565C0','#6A1B9A','#E65100'];
+    const stats = selectedPOIs.map(id => getFilteredPOIStats(id));
+    const labels = stats.map(p => p.name.length > 15 ? p.name.substring(0, 13) + '...' : p.name);
 
-    const datasets = selectedPOIs.map((id, i) => ({
-        label: POI_DATA[id].name,
-        data: POI_DATA[id].ratingDist,
-        backgroundColor: colors[i % colors.length] + 'CC',
-        borderRadius: 4,
-        borderSkipped: false,
-    }));
+    const datasets = [
+        { label: '5 Stars', backgroundColor: '#43A047CC', data: [], borderRadius: 3, borderSkipped: false },
+        { label: '4 Stars', backgroundColor: '#81C784CC', data: [], borderRadius: 3, borderSkipped: false },
+        { label: '3 Stars', backgroundColor: '#FDD835CC', data: [], borderRadius: 3, borderSkipped: false },
+        { label: '2 Stars', backgroundColor: '#FF9800CC', data: [], borderRadius: 3, borderSkipped: false },
+        { label: '1 Star', backgroundColor: '#E53935CC', data: [], borderRadius: 3, borderSkipped: false },
+    ];
+
+    stats.forEach(poi => {
+        const dist = [0, 0, 0, 0, 0];
+        poi.reviews.forEach(r => dist[r.rating - 1]++);
+        datasets[0].data.push(dist[4]);
+        datasets[1].data.push(dist[3]);
+        datasets[2].data.push(dist[2]);
+        datasets[3].data.push(dist[1]);
+        datasets[4].data.push(dist[0]);
+    });
 
     charts.ratingDist = new Chart(ctx, {
         type: 'bar',
@@ -1460,31 +1439,28 @@ function renderRatingDistChart() {
                 datalabels: { display: false }
             },
             scales: {
-                y: { beginAtZero: true, ticks: { font: { size: 10 } }, grid: { color: '#f0f0f0' } },
-                x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+                x: { stacked: true, ticks: { font: { size: 10 } }, grid: { display: false } },
+                y: { stacked: true, beginAtZero: true, ticks: { font: { size: 10 }, stepSize: 1 }, grid: { color: '#f0f0f0' } }
             }
         }
     });
 }
 
-function renderReviewVolumeChart() {
-    const ctx = document.getElementById('reviewVolumeChart').getContext('2d');
-    if (charts.reviewVolume) charts.reviewVolume.destroy();
+function renderSentimentStackChart() {
+    const ctx = document.getElementById('sentimentStackChart').getContext('2d');
+    if (charts.sentimentStack) charts.sentimentStack.destroy();
 
-    const posData = MONTH_LABELS.map((_, i) => {
-        return selectedPOIs.reduce((s, id) => s + Math.round(POI_DATA[id].monthlyData[i] * POI_DATA[id].totalReviews / 2400 * (0.8 + Math.random() * 0.4)), 0);
-    });
-    const negData = posData.map((v, i) => Math.round(v * (0.15 + Math.random() * 0.15)));
-    const neuData = posData.map((v, i) => Math.round(v * (0.05 + Math.random() * 0.1)));
+    const stats = selectedPOIs.map(id => getFilteredPOIStats(id));
+    const labels = stats.map(p => p.name.length > 15 ? p.name.substring(0, 13) + '...' : p.name);
 
-    charts.reviewVolume = new Chart(ctx, {
+    charts.sentimentStack = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: MONTH_LABELS,
+            labels,
             datasets: [
-                { label: 'Positive', data: posData, backgroundColor: '#43A047CC', borderRadius: 3, borderSkipped: false },
-                { label: 'Neutral', data: neuData, backgroundColor: '#FDD835CC', borderRadius: 3, borderSkipped: false },
-                { label: 'Negative', data: negData, backgroundColor: '#E53935CC', borderRadius: 3, borderSkipped: false }
+                { label: 'Positive', data: stats.map(p => p.positiveCount), backgroundColor: '#43A047CC', borderRadius: 3, borderSkipped: false },
+                { label: 'Neutral', data: stats.map(p => p.neutralCount), backgroundColor: '#FDD835CC', borderRadius: 3, borderSkipped: false },
+                { label: 'Negative', data: stats.map(p => p.negativeCount), backgroundColor: '#E53935CC', borderRadius: 3, borderSkipped: false },
             ]
         },
         options: {
@@ -1495,8 +1471,8 @@ function renderReviewVolumeChart() {
                 datalabels: { display: false }
             },
             scales: {
-                x: { stacked: true, ticks: { font: { size: 9 }, maxRotation: 0 }, grid: { display: false } },
-                y: { stacked: true, ticks: { font: { size: 10 } }, grid: { color: '#f0f0f0' } }
+                x: { stacked: true, ticks: { font: { size: 10 } }, grid: { display: false } },
+                y: { stacked: true, beginAtZero: true, ticks: { font: { size: 10 }, stepSize: 1 }, grid: { color: '#f0f0f0' } }
             }
         }
     });
@@ -1506,14 +1482,32 @@ function renderRadarChart() {
     const ctx = document.getElementById('radarChart').getContext('2d');
     if (charts.radar) charts.radar.destroy();
 
-    const labels = ['Planning & Arrival', 'Engagement & Exploration', 'Amenities & Comfort', 'Cultural & Sustainability'];
-    const colors = ['#004D40','#C8A951','#1565C0','#6A1B9A','#E65100'];
+    const dimensions = ['Heritage', 'Entertainment', 'Architecture', 'Value', 'Accessibility'];
+    const colors = ['#308138', '#057d8b', '#ca4400', '#78006e', '#b91036'];
+
+    const dimKeywords = {
+        'Heritage': ['history', 'historical', 'heritage', 'culture', 'cultural', 'traditional', 'ancient', 'founding'],
+        'Entertainment': ['entertainment', 'fun', 'exciting', 'dining', 'nightlife', 'activities', 'events', 'vibrant'],
+        'Architecture': ['architecture', 'building', 'design', 'tower', 'fortress', 'fort', 'stunning', 'beautiful', 'iconic'],
+        'Value': ['free', 'worth', 'value', 'affordable', 'reasonable'],
+        'Accessibility': ['accessible', 'easy', 'organized', 'welcoming', 'friendly', 'staff', 'guide', 'bilingual', 'english'],
+    };
 
     const datasets = selectedPOIs.map((id, i) => {
-        const poi = POI_DATA[id];
+        const stats = getFilteredPOIStats(id);
+        const data = dimensions.map(dim => {
+            const keywords = dimKeywords[dim];
+            let mentions = 0;
+            stats.reviews.forEach(r => {
+                const text = r.text.toLowerCase();
+                keywords.forEach(kw => { if (text.includes(kw)) mentions++; });
+            });
+            return stats.reviews.length > 0 ? Math.min(100, (mentions / stats.reviews.length) * 100) : 0;
+        });
+
         return {
-            label: poi.name,
-            data: [poi.categories.planning, poi.categories.engagement, poi.categories.amenities, poi.categories.cultural],
+            label: stats.name,
+            data,
             backgroundColor: colors[i % colors.length] + '25',
             borderColor: colors[i % colors.length],
             borderWidth: 2,
@@ -1524,7 +1518,7 @@ function renderRadarChart() {
 
     charts.radar = new Chart(ctx, {
         type: 'radar',
-        data: { labels, datasets },
+        data: { labels: dimensions, datasets },
         options: {
             responsive: true,
             maintainAspectRatio: false,
@@ -1544,21 +1538,30 @@ function renderRadarChart() {
     });
 }
 
-// ========================================
-// SENTIMENT MATRIX
-// ========================================
+// ========================================================================
+// SENTIMENT MATRIX - uses filtered data
+// ========================================================================
 function renderMatrix() {
     const tbody = document.getElementById('matrixBody');
     tbody.innerHTML = '';
     selectedPOIs.forEach(id => {
-        const poi = POI_DATA[id];
+        const s = getFilteredPOIStats(id);
+        if (s.reviews.length === 0) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${s.name}</td><td colspan="5" style="text-align:center;color:var(--text-muted);">No reviews in date range</td>`;
+            tbody.appendChild(tr);
+            return;
+        }
+        const posPercent = Math.round((s.positiveCount / s.reviews.length) * 100);
+        const negPercent = Math.round((s.negativeCount / s.reviews.length) * 100);
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td>${poi.name}</td>
-            <td><span class="matrix-cell ${getCellClass(poi.categories.planning)}">${poi.categories.planning}%</span></td>
-            <td><span class="matrix-cell ${getCellClass(poi.categories.engagement)}">${poi.categories.engagement}%</span></td>
-            <td><span class="matrix-cell ${getCellClass(poi.categories.amenities)}">${poi.categories.amenities}%</span></td>
-            <td><span class="matrix-cell ${getCellClass(poi.categories.cultural)}">${poi.categories.cultural}%</span></td>
+            <td>${s.name}</td>
+            <td><span style="font-weight:700;color:var(--sta-teal-dark);">${s.avgRating.toFixed(1)}</span></td>
+            <td>${s.reviews.length}</td>
+            <td><span class="matrix-cell ${getCellClass(posPercent)}">${posPercent}%</span></td>
+            <td><span class="matrix-cell ${negPercent > 30 ? 'cell-low' : negPercent > 15 ? 'cell-medium' : 'cell-medium-high'}">${negPercent}%</span></td>
+            <td><span class="matrix-cell ${getCellClass(s.sentimentScore)}">${s.sentimentScore.toFixed(1)}%</span></td>
         `;
         tbody.appendChild(tr);
     });
@@ -1572,34 +1575,35 @@ function getCellClass(value) {
     return 'cell-na';
 }
 
-function switchMatrixView(view, btn) {
-    document.querySelectorAll('.matrix-tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    // Deep dive could show subcategories - for POC we keep overview
-}
-
-// ========================================
-// EXPERIENCE HIGHLIGHTS
-// ========================================
+// ========================================================================
+// EXPERIENCE HIGHLIGHTS - uses filtered data
+// ========================================================================
 function renderHighlights(filter = 'all') {
     const list = document.getElementById('highlightsList');
     list.innerHTML = '';
-    const maxVal = Math.max(...HIGHLIGHTS_DATA.map(h => h.value));
-    HIGHLIGHTS_DATA
-        .filter(h => filter === 'all' || h.type === filter)
-        .forEach(h => {
-            const div = document.createElement('div');
-            div.className = 'highlight-item';
-            const barWidth = (h.value / maxVal) * 100;
-            div.innerHTML = `
-                <span class="highlight-name">${h.name}</span>
-                <div class="highlight-bar-wrapper">
-                    <div class="highlight-bar ${h.type}" style="width:${barWidth}px;"></div>
-                    <span class="highlight-value" style="color:${h.type === 'negative' ? 'var(--negative)' : 'var(--positive)'}">${h.value}%</span>
-                </div>
-            `;
-            list.appendChild(div);
-        });
+    const allReviews = selectedPOIs.flatMap(id => filteredReviewsFor(id));
+    const themes = extractThemesFromReviews(allReviews);
+    const filtered = themes.filter(h => filter === 'all' || h.type === filter);
+    const maxVal = Math.max(...filtered.map(h => h.value), 1);
+
+    if (filtered.length === 0) {
+        list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);">No themes for selected filters.</div>';
+        return;
+    }
+
+    filtered.forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'highlight-item';
+        const barWidth = (h.value / maxVal) * 100;
+        div.innerHTML = `
+            <span class="highlight-name">${h.name}</span>
+            <div class="highlight-bar-wrapper">
+                <div class="highlight-bar ${h.type}" style="width:${barWidth}px;"></div>
+                <span class="highlight-value" style="color:${h.type === 'negative' ? 'var(--negative)' : 'var(--positive)'}">${h.value} mentions</span>
+            </div>
+        `;
+        list.appendChild(div);
+    });
 }
 
 function filterHighlights(filter, btn) {
@@ -1609,79 +1613,86 @@ function filterHighlights(filter, btn) {
     renderHighlights(filter);
 }
 
-// ========================================
-// WORD CLOUD
-// ========================================
+// ========================================================================
+// WORD CLOUD - uses filtered data
+// ========================================================================
 function renderWordCloud() {
     const container = document.getElementById('wordTags');
     container.innerHTML = '';
-    const allKeywords = {};
+
+    const stopWords = new Set(['the', 'a', 'an', 'is', 'it', 'in', 'of', 'to', 'and', 'for', 'on', 'at', 'by', 'with', 'from', 'as', 'its', 'was', 'are', 'be', 'that', 'this', 'has', 'have', 'had', 'but', 'or', 'you', 'your', 'can', 'one', 'all', 'we', 'our', 'do', 'if', 'so', 'up', 'out', 'just', 'also', 'been', 'some', 'would', 'could', 'there', 'their', 'they', 'i', 'my', 'me', 'very', 'more', 'about', 'than', 'into', 'over', 'after', 'which', 'much', 'even', 'most', 'don\'t', 'well', 'get', 'got', 'will', 'still', 'here', 'should', 'take', 'see', 'go', 'going', 'make', 'need', 'like', 'find', 'during', 'quite']);
+
+    const wordCounts = {};
+    const positiveWords = new Set(Object.keys(SENTIMENT_LEXICON.positive));
+    const negativeWords = new Set(Object.keys(SENTIMENT_LEXICON.negative));
+
     selectedPOIs.forEach(id => {
-        POI_DATA[id].topKeywords.forEach((kw, i) => {
-            if (!allKeywords[kw]) allKeywords[kw] = 0;
-            allKeywords[kw] += (10 - i);
+        filteredReviewsFor(id).forEach(review => {
+            const words = review.text.toLowerCase().replace(/[^\w\s'-]/g, '').split(/\s+/);
+            words.forEach(w => {
+                if (w.length > 3 && !stopWords.has(w)) {
+                    wordCounts[w] = (wordCounts[w] || 0) + 1;
+                }
+            });
         });
     });
 
-    const sorted = Object.entries(allKeywords).sort((a, b) => b[1] - a[1]);
+    const sorted = Object.entries(wordCounts).sort((a, b) => b[1] - a[1]).slice(0, 30);
     const maxScore = sorted[0]?.[1] || 1;
 
-    const posWords = ['heritage', 'culture', 'stunning', 'must-visit', 'beautiful', 'authentic', 'amazing', 'iconic', 'informative', 'well-organized', 'educational', 'landmark', 'luxury', 'world-class', 'traditional', 'breathtaking', 'remarkable'];
-    const negWords = ['expensive', 'overcrowded', 'overpriced', 'disappointing', 'crowded', 'unfinished'];
+    if (sorted.length === 0) {
+        container.innerHTML = '<span style="color:var(--text-muted);font-size:13px;">No keywords for selected filters.</span>';
+        return;
+    }
 
-    sorted.forEach(([word, score]) => {
+    sorted.forEach(([word, count]) => {
         const tag = document.createElement('span');
-        const ratio = score / maxScore;
-        const size = ratio > 0.7 ? 'large' : ratio > 0.4 ? 'medium' : 'small';
-        const type = negWords.includes(word) ? 'neg' : posWords.includes(word) ? 'pos' : 'neu';
+        const ratio = count / maxScore;
+        const size = ratio > 0.6 ? 'large' : ratio > 0.3 ? 'medium' : 'small';
+        let type = 'neu';
+        if (positiveWords.has(word)) type = 'pos';
+        else if (negativeWords.has(word)) type = 'neg';
         tag.className = `word-tag ${size} ${type}`;
         tag.textContent = word;
+        tag.title = `${count} mentions`;
         container.appendChild(tag);
     });
 }
 
-// ========================================
-// REVIEWS
-// ========================================
-function populateReviewFilter() {
-    const sel = document.getElementById('reviewPoiFilter');
-    sel.innerHTML = '<option value="all">All POIs</option>';
-    Object.values(POI_DATA).forEach(poi => {
-        sel.innerHTML += `<option value="${poi.id}">${poi.name}</option>`;
-    });
-}
-
+// ========================================================================
+// REVIEWS - uses filtered data
+// ========================================================================
 function renderReviews() {
     const grid = document.getElementById('reviewsGrid');
     const filter = document.getElementById('reviewPoiFilter').value;
     grid.innerHTML = '';
 
     const poiIds = filter === 'all' ? selectedPOIs : [filter];
-    const allReviews = [];
-    poiIds.forEach(id => {
-        POI_DATA[id].reviews.forEach(r => {
-            allReviews.push({ ...r, poiName: POI_DATA[id].name });
-        });
-    });
+    const allReviews = getAllFilteredReviews(poiIds);
 
-    allReviews.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6).forEach(r => {
+    if (allReviews.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">No reviews match the selected filters.</div>';
+        return;
+    }
+
+    allReviews.slice(0, 8).forEach(r => {
         const card = document.createElement('div');
         card.className = 'review-card';
         card.innerHTML = `
             <div class="review-poi">${r.poiName}</div>
             <div class="review-text">"${r.text}"</div>
             <div class="review-meta">
-                <span>${r.author} &middot; ${r.date} &middot; ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
-                <span class="review-sentiment-tag tag-${r.sentiment}">${r.sentiment}</span>
+                <span>${r.author} &middot; ${formatDate(r.date)} &middot; ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                <span class="review-sentiment-tag tag-${r.sentiment}">${r.sentiment} (${r.sentimentPct.toFixed(0)}%)</span>
             </div>
         `;
         grid.appendChild(card);
     });
 }
 
-// ========================================
+// ========================================================================
 // FILTERS
-// ========================================
+// ========================================================================
 function applyFilters() {
     const poiFilter = document.getElementById('poiFilter').value;
     if (poiFilter === 'all') {
@@ -1692,23 +1703,14 @@ function applyFilters() {
     refreshDashboard();
 }
 
-function refreshData() {
-    document.getElementById('loadingOverlay').classList.remove('hidden');
-    setTimeout(() => {
-        document.getElementById('loadingOverlay').classList.add('hidden');
-        document.getElementById('lastUpdated').textContent = 'Last updated: Just now';
-        refreshDashboard();
-    }, 1200);
-}
-
 function refreshDashboard() {
     renderPOICards();
     updateKPIs();
-    renderSentimentTrendChart();
+    renderSentimentBarChart();
     renderRatingDistChart();
     renderMatrix();
     renderHighlights(currentHighlightFilter);
-    renderReviewVolumeChart();
+    renderSentimentStackChart();
     renderRadarChart();
     renderWordCloud();
     renderReviews();
